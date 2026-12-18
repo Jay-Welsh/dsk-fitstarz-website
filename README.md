@@ -53,9 +53,13 @@ Instellen in Vercel → Settings → Environment Variables:
 Optioneel worden aanmeldingen ook in Airtable gezet (`AIRTABLE_*`).
 Is er niets ingesteld, dan krijgt de bezoeker jeugdopleiding@hvvdsk.nl te zien en wordt er niets verstuurd.
 
+## Fotogalerij importeren van hvvdsk.nl
+GitHub → tabblad **Actions** → *Fotogalerij importeren van hvvdsk.nl* → **Run workflow**.
+De actie haalt alle foto's op, zet ze in `public/img/galerij/` en `lib/gallery.json`, en commit dat. Vercel deployt daarna vanzelf.
+Lokaal kan het ook: `npm run import:gallery`. Opnieuw draaien haalt alleen nieuwe foto's op.
+
 ## Nog te doen
 - KNVB-koppeling voor programma, uitslagen, afgelastingen en standen (nu linken die pagina's door naar hvvdsk.nl)
-- Fotoalbums overzetten naar `public/img/galerij/`
 - Sponsorlogo's toevoegen (nu namen, afgeleid van de links op hvvdsk.nl; graag controleren)
 - Trainingstijden: teamnamen O9/O12/O13 komen van hvvdsk.nl; afstemmen op de JO-namen
 - Privacyverklaring
