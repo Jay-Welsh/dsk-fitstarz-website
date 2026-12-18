@@ -56,9 +56,14 @@ Instellen in Vercel → Settings → Environment Variables:
 Optioneel worden aanmeldingen ook in Airtable gezet (`AIRTABLE_*`).
 Is er niets ingesteld, dan krijgt de bezoeker jeugdopleiding@hvvdsk.nl te zien en wordt er niets verstuurd.
 
-## Foto's en sponsorlogo's importeren van hvvdsk.nl
-GitHub → tabblad **Actions** → *Importeren van hvvdsk.nl (foto's + sponsorlogo's)* → **Run workflow**.
-De actie haalt alle foto's en sponsorlogo's op (`public/img/galerij/`, `public/img/sponsors/`) en commit dat. Vercel deployt daarna vanzelf.
+## Sponsorlogo's
+Gaan vanzelf: bij elke wijziging in de sponsorlijst (`lib/club.ts`) haalt de GitHub-actie *Sponsorlogo's ophalen* de logo's op,
+eerst van hvvdsk.nl, anders van de website van de sponsor. Geen logo gevonden? Dan staat de naam in het blokje.
+Eigen logo toevoegen: zet het bestand in `public/img/sponsors/` en zet `"<logoId>": "<bestandsnaam>"` in `lib/sponsor-logos.json`.
+
+## Fotogalerij importeren van hvvdsk.nl
+GitHub → tabblad **Actions** → *Fotogalerij importeren van hvvdsk.nl* → **Run workflow**.
+De actie haalt alle foto's op (`public/img/galerij/`) en commit dat. Vercel deployt daarna vanzelf.
 Lokaal kan het ook: `npm run import:sponsors` en `npm run import:gallery`. Opnieuw draaien haalt alleen nieuwe foto's op.
 
 ## KNVB-gegevens (programma, uitslagen, afgelastingen, standen)

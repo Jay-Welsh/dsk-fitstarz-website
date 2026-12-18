@@ -1,7 +1,7 @@
 import { sponsors, type Sponsor } from "@/lib/club";
 import logos from "@/lib/sponsor-logos.json";
 
-const hasLogo = (s: Sponsor) => (logos as number[]).includes(s.logoId);
+const logoFile = (s: Sponsor): string | undefined => (logos as Record<string, string>)[String(s.logoId)];
 
 function SponsorLink({ s, className, children }: { s: Sponsor; className: string; children: React.ReactNode }) {
   if (!s.href) return <div className={className}>{children}</div>;
@@ -13,9 +13,10 @@ function SponsorLink({ s, className, children }: { s: Sponsor; className: string
 }
 
 function Mark({ s, size }: { s: Sponsor; size: number }) {
-  return hasLogo(s) ? (
+  const file = logoFile(s);
+  return file ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={`/img/sponsors/${s.logoId}.png`} alt={s.name} width={size} height={size} loading="lazy" />
+    <img src={`/img/sponsors/${file}`} alt={s.name} width={size} height={size} loading="lazy" />
   ) : (
     <span className="sponsor-name">{s.name}</span>
   );
