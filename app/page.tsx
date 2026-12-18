@@ -143,6 +143,7 @@ export default async function Home() {
                 <li><Link href="/aanmelden">Aanmelden</Link></li>
                 <li><Link href="/contributie">Contributie</Link></li>
                 <li><Link href="/huisregels">Huisregels</Link></li>
+                <li><Link href="/faq">Veelgestelde vragen</Link></li>
                 <li><Link href="/contact">Contact</Link></li>
               </ul>
             </div>

@@ -108,6 +108,23 @@ export const selectiedagen = {
   dates: [] as { label: string; date: string; time?: string }[], // bijv. { label: "Selectiedag 1", date: "Zondag 7 maart 2027", time: "10.00 – 12.00" }
 };
 
+// Veelgestelde vragen. Links in antwoorden: [tekst](/pad) of [tekst](mailto:...) of [tekst](https://...).
+export const faq: { cat: string; q: string; a: string }[] = [
+  { cat: "Lid worden", q: "Hoe word ik lid van DSK?", a: "Vul het [aanmeldformulier](/aanmelden) in. We nemen daarna zo snel mogelijk contact met je op. Het formulier is nog geen definitieve inschrijving." },
+  { cat: "Lid worden", q: "Wat kost het lidmaatschap?", a: "De contributie hangt af van je geboortejaar. Alle bedragen staan op de pagina [contributie](/contributie). Vragen over betalen? Mail de [penningmeester](mailto:penningmeester@hvvdsk.nl)." },
+  { cat: "Lid worden", q: "Kan ik ook als vrijwilliger helpen?", a: "Graag! DSK draait op vrijwilligers: bij wedstrijden, achter de bar, als trainer of in een commissie. Geef het aan in het [aanmeldformulier](/aanmelden) of [neem contact op](/contact)." },
+  { cat: "Trainen & spelen", q: "Waar trainen en spelen we?", a: "Op Sportpark DSK, Jac. van Looystraat 29A, 2032 ZA Haarlem. [Plan je route](https://www.google.com/maps/search/?api=1&query=Jac.+van+Looystraat+29A+2032+ZA+Haarlem)." },
+  { cat: "Trainen & spelen", q: "Wanneer zijn de trainingen?", a: "Alle tijden per team staan op de pagina [trainingstijden](/trainingstijden). Wees 15 minuten voor aanvang aanwezig." },
+  { cat: "Trainen & spelen", q: "Gaat mijn wedstrijd of training door?", a: "Kijk op [afgelastingen](/afgelastingen). Het [programma](/programma) en de [uitslagen](/uitslagen) staan ook op de site." },
+  { cat: "Trainen & spelen", q: "Mogen ouders langs de lijn kijken?", a: "Ja, graag zelfs. Moedig positief aan en laat het coachen over aan de trainers en leiders. Lees ook de [huisregels](/huisregels) en de [gedragscode](/bestanden)." },
+  { cat: "Selectiedagen", q: "Wat zijn de selectiedagen?", a: "Vier zondagen vanaf maart 2027 voor spelers van U7 t/m U15, met doorgroei per selectiedag. Daarmee stellen we de teams voor seizoen 2027–2028 samen. Meedoen is gratis: [meld je aan](/selectiedagen#aanmelden)." },
+  { cat: "DSK & Fitstarz", q: "Wat is de rol van Fitstarz bij DSK?", a: "Fitstarz brengt een nieuwe dynamiek in de club: alle teams van DSK trainen volgens de methodieken van de Fitstarz Training DNA Method™. DSK blijft de club; Fitstarz is de partner voor de trainingsmethode." },
+  { cat: "DSK & Fitstarz", q: "Krijgen clubspelers ook wedstrijdanalyse en een volgsysteem?", a: "Nee. Wedstrijdanalyse en het persoonlijk volgen van de ontwikkeling zijn voorbehouden aan spelers van de Fitstarz Academy en Fitstarz Pro. Die trajecten staan los van de club. Meer weten? Bezoek [Fitstarz](https://fitstarz.academyos.nl)." },
+  { cat: "Contact", q: "Bij wie kan ik terecht met vragen?", a: "Op de [contactpagina](/contact) staat per onderwerp het juiste e-mailadres. Voor de jeugdopleiding: [jeugdopleiding@hvvdsk.nl](mailto:jeugdopleiding@hvvdsk.nl)." },
+  { cat: "Contact", q: "Ik wil iets vertrouwelijks bespreken. Bij wie kan ik terecht?", a: "Bij de vertrouwenspersoon van DSK: [vertrouwenspersoon@hvvdsk.nl](mailto:vertrouwenspersoon@hvvdsk.nl)." },
+  { cat: "Contact", q: "Hoe kan ik DSK sponsoren of een reclamebord plaatsen?", a: "Mail naar [sponsoring@hvvdsk.nl](mailto:sponsoring@hvvdsk.nl). We denken graag met je mee." },
+];
+
 export const method = [
   { n: "01", title: "Techniek & spelinzicht", text: "Balbeheersing, positiespel en beslissingen nemen onder druk, per leeftijdsgroep opgebouwd." },
   { n: "02", title: "Fysiek & snelheid", text: "Sprint-, kracht- en stabiliteitstraining van Fitstarz, veilig afgestemd op groeiende spelers." },
@@ -211,6 +228,7 @@ export const nav: NavItem[] = [
   { label: "Club", children: [
     { href: "/contributie", label: "Contributie 2025/2026" },
     { href: "/huisregels", label: "Huisregels" },
+    { href: "/faq", label: "Veelgestelde vragen" },
     { href: "/bestanden", label: "Bestanden" },
     { href: "/fotogalerij", label: "Fotogalerij" },
   ] },
@@ -219,6 +237,6 @@ export const nav: NavItem[] = [
 
 export const footerNav = [
   { title: "Wedstrijden", links: [["/teams", "Teams"], ["/programma", "Programma"], ["/uitslagen", "Uitslagen"], ["/afgelastingen", "Afgelastingen"]] },
-  { title: "Club", links: [["/trainingstijden", "Trainingstijden"], ["/contributie", "Contributie"], ["/huisregels", "Huisregels"], ["/bestanden", "Bestanden"]] },
+  { title: "Club", links: [["/trainingstijden", "Trainingstijden"], ["/contributie", "Contributie"], ["/huisregels", "Huisregels"], ["/faq", "Veelgestelde vragen"], ["/bestanden", "Bestanden"]] },
   { title: "Contact", links: [["/selectiedagen", "Selectiedagen"], ["/fotogalerij", "Fotogalerij"], ["/contact", "Contact"], ["/aanmelden", "Aanmelden"]] },
 ] as const;
