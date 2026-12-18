@@ -112,7 +112,7 @@ h3 { font-size: 26px; }
 .page-hero .container { position: relative; }
 
 .ticker { border-block: 1px solid var(--gold-dark); background: #0b0a07; overflow: hidden; white-space: nowrap; }
-.ticker-track { display: inline-block; padding: 14px 0 14px 20px; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 22px; letter-spacing: .2em; color: var(--gold); animation: ticker 40s linear 1.5s infinite; }
+.ticker-track { display: inline-block; padding: 14px 0 14px 20px; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 22px; letter-spacing: .2em; color: var(--gold); animation: ticker 40s linear 2s infinite; }
 @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
