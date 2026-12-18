@@ -28,6 +28,7 @@ export const contacts = [
   { role: "Voorzitter", email: "voorzitter@hvvdsk.nl" },
   { role: "Secretaris", email: "secretaris@hvvdsk.nl" },
   { role: "Penningmeester", email: "penningmeester@hvvdsk.nl" },
+  { role: "Jeugdopleiding", email: "dskfitstarz.jeugdopleiding@gmail.com" },
   { role: "Jeugdbestuur", email: "jeugd@hvvdsk.nl" },
   { role: "Kantinezaken", email: "kantine@hvvdsk.nl" },
   { role: "Sponsorzaken", email: "[sponsoring@hvvdsk.nl]" },
