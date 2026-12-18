@@ -4,6 +4,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav } from "@/lib/club";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -27,6 +28,8 @@ export default function Header() {
           <Image src="/img/logo-dsk-fitstarz.png" alt="" width={48} height={48} priority />
           <span><span className="gold">DSK</span> <span className="brand-sub">Fitstarz</span></span>
         </Link>
+        <div className="header-actions header-actions-mobile">
+          <ThemeToggle />
         <button
           className="menu-toggle"
           aria-label={open ? "Menu sluiten" : "Menu openen"}
@@ -38,6 +41,7 @@ export default function Header() {
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
           </svg>
         </button>
+        </div>
         <nav id="hoofdmenu" ref={navRef} className={`nav${open ? " open" : ""}`} aria-label="Hoofdmenu">
           {nav.map((n) =>
             "children" in n ? (
@@ -62,6 +66,7 @@ export default function Header() {
             ),
           )}
           <Link href="/aanmelden" className="btn">Aanmelden</Link>
+          <span className="theme-desktop"><ThemeToggle /></span>
         </nav>
       </div>
     </header>
