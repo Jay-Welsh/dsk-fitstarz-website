@@ -13,6 +13,7 @@ export default function Footer() {
               <p className="footer-club"><span className="gold">DSK</span></p>
               <p className="footer-tag">{club.tagline}</p>
               <p className="muted small" style={{ margin: "6px 0 0" }}>{club.subtitle}</p>
+              <p className="muted small" style={{ margin: "4px 0 0" }}><a href={club.location.mapsUrl} target="_blank" rel="noopener noreferrer">{club.location.street}, {club.location.city}</a></p>
               <p className="muted small" style={{ margin: "10px 0 0", letterSpacing: ".18em", textTransform: "uppercase" }}>
                 met <a href={club.fitstarzUrl} target="_blank" rel="noopener noreferrer" className="gold-link">Fitstarz</a> · {club.fitstarzTagline}
               </p>

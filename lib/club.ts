@@ -11,13 +11,13 @@ export const club = {
   founded: "MMXXII",
   season: "2026/2027",
   location: {
-    park: "Sportpark [NAAM]",
-    street: "[Straat + huisnummer]",
-    city: "[Postcode] Haarlem",
+    park: "Sportpark DSK",
+    street: "Jac. van Looystraat 29A",
+    city: "2032 ZA Haarlem",
     parking: "[Gratis bij het sportpark]",
     transit: "[Bushalte + lijn]",
     canteen: "[Openingstijden kantine]",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Haarlem-Oost",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Jac.+van+Looystraat+29A+2032+ZA+Haarlem",
   },
   socials: [
     { label: "Facebook", href: "https://www.facebook.com/hvvdsk/" },
