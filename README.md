@@ -41,8 +41,16 @@ Vercel → Add New Project → importeer de repo → Framework: Next.js → Depl
 Zet daarna in Vercel → Settings → Environment Variables de waarden uit `.env.example`.
 
 ## Aanmeldformulier
-Schrijft naar Airtable (tabel `Aanmeldingen`, velden: Voornaam, Achternaam, Geboortedatum, Adres, Email, Telefoon, Helpen als).
-Zonder Airtable-variabelen krijgt de bezoeker een melding om te mailen naar secretaris@hvvdsk.nl. Er wordt dan niets opgeslagen.
+Elke aanmelding gaat als e-mail naar **dskfitstarz.jeugdopleiding@gmail.com**, verstuurd via datzelfde Gmail-account.
+Antwoorden op die mail gaat direct naar de aanmelder (reply-to).
+
+Instellen in Vercel → Settings → Environment Variables:
+1. Zet in het Gmail-account *Verificatie in 2 stappen* aan.
+2. Maak een *app-wachtwoord* aan (Google-account → Beveiliging → App-wachtwoorden).
+3. Vul `GMAIL_USER`, `GMAIL_APP_PASSWORD` en `AANMELDING_TO` in (zie `.env.example`) en redeploy.
+
+Optioneel worden aanmeldingen ook in Airtable gezet (`AIRTABLE_*`).
+Is er niets ingesteld, dan krijgt de bezoeker het e-mailadres van de jeugdopleiding te zien en wordt er niets verstuurd.
 
 ## Nog te doen
 - KNVB-koppeling voor programma, uitslagen, afgelastingen en standen (nu linken die pagina's door naar hvvdsk.nl)
