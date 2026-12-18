@@ -25,7 +25,7 @@ export default function Header() {
       <div className="container header-inner">
         <Link href="/" className="brand">
           <Image src="/img/logo-dsk-fitstarz.png" alt="" width={48} height={48} priority />
-          <span>DSK <span className="gold">Fitstarz</span></span>
+          <span><span className="gold">DSK</span> <span className="brand-sub">Fitstarz</span></span>
         </Link>
         <button
           className="menu-toggle"

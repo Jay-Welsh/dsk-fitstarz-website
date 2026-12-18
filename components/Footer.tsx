@@ -10,6 +10,7 @@ export default function Footer() {
           <div>
             <Image src="/img/logo-dsk-fitstarz.png" alt="DSK Fitstarz logo" width={96} height={96} style={{ borderRadius: "50%", marginBottom: 16 }} />
             <p className="eyebrow">{club.tagline}</p>
+            <p className="muted small" style={{ margin: "0 0 8px", letterSpacing: ".2em", textTransform: "uppercase" }}>{club.fitstarzTagline}</p>
             <p className="muted" style={{ margin: 0 }}>{club.subtitle}</p>
           </div>
           {footerNav.map((col) => (

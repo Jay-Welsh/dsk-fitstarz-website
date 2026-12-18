@@ -8,7 +8,7 @@ import { getProgramma, getUitslagen } from "@/lib/sportlink";
 
 export const revalidate = 900;
 
-const tickerText = Array(6).fill(`DOOR SAMENSPEL KAMPIOEN ✦ DSK FITSTARZ ✦ ${club.tagline.toUpperCase()} ✦ `).join("");
+const tickerText = Array(6).fill(`${club.tagline.toUpperCase()} ✦ DSK FITSTARZ ✦ ${club.fitstarzTagline.toUpperCase()} ✦ `).join("");
 
 export default async function Home() {
   const [programma, uitslagen] = await Promise.all([getProgramma({ dagen: 14 }), getUitslagen({ dagen: 14 })]);
@@ -20,10 +20,10 @@ export default async function Home() {
           <div>
             <p className="eyebrow">{club.subtitle}</p>
             <h1>
-              Powerful<br />beyond<br /><span className="gold">measure.</span>
+              Door<br />samenspel<br /><span className="gold">kampioen.</span>
             </h1>
             <p className="lead">
-              Clubvoetbal van DSK, getraind volgens de Fitstarz Training DNA Method™. Plezier voorop, en elke speler beter maken.
+              DSK is al ruim een eeuw de voetbalclub van Haarlem-Oost. Met Fitstarz brengen we een nieuwe dynamiek in de club. Plezier voorop, en elke speler beter maken.
             </p>
             <div className="btn-row">
               <Link className="btn" href="/aanmelden">Aanmelden</Link>
@@ -37,23 +37,36 @@ export default async function Home() {
       <div className="ticker" aria-hidden="true"><div className="ticker-track">{tickerText}{tickerText}</div></div>
 
       <section className="section">
-        <div className="container sd-banner">
-          <Image src="/img/selectiedagen-poster.jpg" alt="Poster selectiedagen DSK Fitstarz" width={440} height={660} />
+        <div className="container story">
           <div>
-            <p className="eyebrow">Selectiedagen · U7 t/m U15</p>
-            <h2>Wij zijn op zoek naar <span className="gold">spelers</span></h2>
-            <p className="lead">Vier selectiedagen op zondag vanaf maart 2027, met doorgroei per selectiedag. Selectie voor seizoen 2027–2028.</p>
-            <div className="btn-row">
-              <Link className="btn" href="/selectiedagen#aanmelden">Aanmelden</Link>
-              <Link className="btn ghost" href="/selectiedagen">Meer info</Link>
-            </div>
+            <p className="eyebrow">Het clubverhaal</p>
+            <h2>{clubverhaal.title.split(" ").slice(0, -1).join(" ")} <span className="gold">{clubverhaal.title.split(" ").slice(-1)}</span></h2>
+          </div>
+          <div className="story-text">
+            {clubverhaal.text.map((t, i) => <p key={i} className={i === 0 ? "lead" : "muted"}>{t}</p>)}
           </div>
         </div>
       </section>
 
-      <div className="container home-spotlight">
-        <SponsorSpotlight seed="home" big />
-      </div>
+      <section className="section alt">
+        <div className="container">
+          <p className="eyebrow">Onze kernwaarden</p>
+          <h2>Waar <span className="gold">DSK</span> voor staat</h2>
+          <p className="lead">Door Samenspel Kampioen: samen een club waar iedereen zich welkom voelt. Dit vragen we van spelers, ouders, trainers en bezoekers.</p>
+          <div className="values" style={{ marginTop: 36 }}>
+            {kernwaarden.map((k, i) => (
+              <div key={k.title} className="value">
+                <span className="value-num gold">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{k.title}</h3>
+                <p className="muted">{k.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="muted small" style={{ marginTop: 24 }}>
+            Gebaseerd op het statuut normen en waarden en de gedragscode van DSK. Lees ook de <Link href="/huisregels">huisregels</Link> en de <Link href="/bestanden">documenten</Link>.
+          </p>
+        </div>
+      </section>
 
       <section className="section">
         <div className="container">
@@ -101,43 +114,30 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section alt">
-        <div className="container story">
-          <div>
-            <p className="eyebrow">Het clubverhaal</p>
-            <h2>{clubverhaal.title.split(" ").slice(0, -1).join(" ")} <span className="gold">{clubverhaal.title.split(" ").slice(-1)}</span></h2>
-          </div>
-          <div className="story-text">
-            {clubverhaal.text.map((t, i) => <p key={i} className={i === 0 ? "lead" : "muted"}>{t}</p>)}
-          </div>
-        </div>
-      </section>
-
       <section className="section">
-        <div className="container">
-          <p className="eyebrow">Onze kernwaarden</p>
-          <h2>Door <span className="gold">Samenspel</span> Kampioen</h2>
-          <p className="lead">Daar staat DSK voor. Samen een club waar iedereen zich welkom voelt. Dit vragen we van spelers, ouders, trainers en bezoekers.</p>
-          <div className="values" style={{ marginTop: 36 }}>
-            {kernwaarden.map((k, i) => (
-              <div key={k.title} className="value">
-                <span className="value-num gold">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{k.title}</h3>
-                <p className="muted">{k.text}</p>
-              </div>
-            ))}
+        <div className="container sd-banner">
+          <Image src="/img/selectiedagen-poster.jpg" alt="Poster selectiedagen DSK Fitstarz" width={440} height={660} />
+          <div>
+            <p className="eyebrow">Selectiedagen · U7 t/m U15</p>
+            <h2>Wij zijn op zoek naar <span className="gold">spelers</span></h2>
+            <p className="lead">Vier selectiedagen op zondag vanaf maart 2027, met doorgroei per selectiedag. Selectie voor seizoen 2027–2028.</p>
+            <div className="btn-row">
+              <Link className="btn" href="/selectiedagen#aanmelden">Aanmelden</Link>
+              <Link className="btn ghost" href="/selectiedagen">Meer info</Link>
+            </div>
           </div>
-          <p className="muted small" style={{ marginTop: 24 }}>
-            Gebaseerd op het statuut normen en waarden en de gedragscode van DSK. Lees ook de <Link href="/huisregels">huisregels</Link> en de <Link href="/bestanden">documenten</Link>.
-          </p>
         </div>
       </section>
 
+      <div className="container home-spotlight">
+        <SponsorSpotlight seed="home" big />
+      </div>
+
       <section className="section alt">
         <div className="container">
-          <p className="eyebrow">Zo trainen wij</p>
+          <p className="eyebrow">Nieuwe dynamiek bij DSK</p>
           <h2>Fitstarz <span className="gold">Training DNA</span> Method<sup className="tm">™</sup></h2>
-          <p className="lead">Alle teams van DSK Fitstarz trainen volgens de methodieken van de Fitstarz Training DNA Method™: een vast trainingsprogramma met techniek, spelinzicht en fysieke training, afgestemd op elke leeftijd.</p>
+          <p className="lead">Fitstarz brengt een nieuwe dynamiek in de club: alle teams van DSK trainen volgens de methodieken van de Fitstarz Training DNA Method™, met een vast programma voor techniek, spelinzicht en fysieke training, afgestemd op elke leeftijd.</p>
           <div className="grid grid-4" style={{ marginTop: 36 }}>
             {method.map((m) => (
               <div key={m.n} className="card">

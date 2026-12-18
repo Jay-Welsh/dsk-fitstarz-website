@@ -4,7 +4,8 @@
 export const club = {
   name: "DSK Fitstarz",
   shortName: "DSK",
-  tagline: "Powerful beyond measure",
+  tagline: "Door Samenspel Kampioen", // eerste tagline (DSK)
+  fitstarzTagline: "Powerful beyond measure", // tweede tagline (Fitstarz)
   subtitle: "Voetbalclub Haarlem-Oost",
   founded: "MMXXII",
   season: "2026/2027",
@@ -89,7 +90,7 @@ export const clubverhaal = {
   text: [
     "Al meer dan een eeuw voetballen jong en oud in Haarlem-Oost bij DSK: Door Samenspel Kampioen.",
     "Begin 2023 stond de club voor de keuze: stoppen, of met nieuwe energie een doorstart maken. Samen met de leden, de gemeente Haarlem, Sport Support en de KNVB koos DSK voor de doorstart, met een sterker bestuur, een duidelijke organisatie en nieuwe partners.",
-    "Nu zetten we de volgende stap als DSK Fitstarz: clubvoetbal met de Fitstarz Training DNA Method™, zodat elke speler zich kan blijven ontwikkelen.",
+    "Nu zet DSK de volgende stap. Met Fitstarz als partner komt er een nieuwe dynamiek in de club: alle teams trainen volgens de Fitstarz Training DNA Method™, zodat elke speler zich kan blijven ontwikkelen.",
   ],
 };
 

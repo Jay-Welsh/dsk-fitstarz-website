@@ -336,3 +336,5 @@ a.m-team:hover { text-decoration: underline; }
 .story { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; }
 .story-text p { margin: 0 0 16px; max-width: 640px; }
 @media (max-width: 860px) { .story { grid-template-columns: 1fr; gap: 8px; } }
+.hero h1 { font-size: clamp(40px, 6.4vw, 100px); hyphens: none; overflow-wrap: normal; }
+.brand .brand-sub { font-size: .78em; color: var(--text); opacity: .9; }

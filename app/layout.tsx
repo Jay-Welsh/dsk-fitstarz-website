@@ -8,7 +8,7 @@ import { club } from "@/lib/club";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: { default: `${club.name} · ${club.subtitle}`, template: `%s · ${club.name}` },
-  description: `${club.name}: ${club.subtitle}. ${club.tagline}. Clubvoetbal van DSK, getraind volgens de Fitstarz Training DNA Method™.`,
+  description: `DSK, voetbalclub Haarlem-Oost: ${club.tagline}. Ruim een eeuw clubvoetbal, met nieuwe dynamiek door Fitstarz.`,
   openGraph: { images: ["/img/logo-dsk-fitstarz.png"] },
 };
 
