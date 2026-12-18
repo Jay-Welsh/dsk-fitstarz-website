@@ -7,11 +7,16 @@ export default function Footer() {
     <footer className="footer">
       <div className="container">
         <div className="footer-grid">
-          <div>
-            <Image src="/img/logo-dsk-fitstarz.png" alt="DSK Fitstarz logo" width={96} height={96} style={{ borderRadius: "50%", marginBottom: 16 }} />
-            <p className="eyebrow">{club.tagline}</p>
-            <p className="muted small" style={{ margin: "0 0 8px", letterSpacing: ".2em", textTransform: "uppercase" }}>{club.fitstarzTagline}</p>
-            <p className="muted" style={{ margin: 0 }}>{club.subtitle}</p>
+          <div className="footer-brand">
+            <Image src="/img/logo-dsk-fitstarz.png" alt="DSK Fitstarz logo" width={96} height={96} style={{ borderRadius: "50%" }} />
+            <div>
+              <p className="footer-club"><span className="gold">DSK</span></p>
+              <p className="footer-tag">{club.tagline}</p>
+              <p className="muted small" style={{ margin: "6px 0 0" }}>{club.subtitle}</p>
+              <p className="muted small" style={{ margin: "10px 0 0", letterSpacing: ".18em", textTransform: "uppercase" }}>
+                met <a href={club.fitstarzUrl} target="_blank" rel="noopener noreferrer" className="gold-link">Fitstarz</a> · {club.fitstarzTagline}
+              </p>
+            </div>
           </div>
           {footerNav.map((col) => (
             <div key={col.title}>

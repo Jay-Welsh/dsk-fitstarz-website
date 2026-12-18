@@ -6,6 +6,7 @@ export const club = {
   shortName: "DSK",
   tagline: "Door Samenspel Kampioen", // eerste tagline (DSK)
   fitstarzTagline: "Powerful beyond measure", // tweede tagline (Fitstarz)
+  fitstarzUrl: "https://fitstarz.academyos.nl", // website van Fitstarz (aanpassen naar definitief domein)
   subtitle: "Voetbalclub Haarlem-Oost",
   founded: "MMXXII",
   season: "2026/2027",

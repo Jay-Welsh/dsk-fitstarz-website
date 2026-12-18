@@ -34,21 +34,27 @@ export default async function Home() {
         </div>
       </section>
 
-      <div className="ticker" aria-hidden="true"><div className="ticker-track">{tickerText}{tickerText}</div></div>
-
-      <section className="section">
-        <div className="container story">
+      <section className="story-hero">
+        <div className="container story-grid">
+          <figure className="story-photo">
+            <Image src="/img/clubverhaal.jpg" alt="Wedstrijd op het sportpark van DSK in Haarlem-Oost" width={800} height={537} sizes="(max-width: 860px) 100vw, 600px" />
+            <figcaption>Sportpark DSK, Haarlem-Oost</figcaption>
+          </figure>
           <div>
             <p className="eyebrow">Het clubverhaal</p>
-            <h2>{clubverhaal.title.split(" ").slice(0, -1).join(" ")} <span className="gold">{clubverhaal.title.split(" ").slice(-1)}</span></h2>
-          </div>
-          <div className="story-text">
-            {clubverhaal.text.map((t, i) => <p key={i} className={i === 0 ? "lead" : "muted"}>{t}</p>)}
+            <h2 className="story-title">Ruim 100 jaar <span className="gold">DSK</span></h2>
+            {clubverhaal.text.map((t, i) => <p key={i} className={i === 0 ? "story-lead" : "story-p"}>{t}</p>)}
+            <div className="btn-row">
+              <Link className="btn" href="/aanmelden">Word lid van DSK</Link>
+              <Link className="btn ghost" href="/huisregels">Onze huisregels</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section alt">
+      <div className="ticker" aria-hidden="true"><div className="ticker-track">{tickerText}{tickerText}</div></div>
+
+      <section className="section">
         <div className="container">
           <p className="eyebrow">Onze kernwaarden</p>
           <h2>Waar <span className="gold">DSK</span> voor staat</h2>
@@ -69,6 +75,49 @@ export default async function Home() {
       </section>
 
       <section className="section">
+        <div className="container sd-banner">
+          <Image src="/img/selectiedagen-poster.jpg" alt="Poster selectiedagen DSK Fitstarz" width={440} height={660} />
+          <div>
+            <p className="eyebrow">Selectiedagen · U7 t/m U15</p>
+            <h2>Wij zijn op zoek naar <span className="gold">spelers</span></h2>
+            <p className="lead">Vier selectiedagen op zondag vanaf maart 2027, met doorgroei per selectiedag. Selectie voor seizoen 2027–2028.</p>
+            <div className="btn-row">
+              <Link className="btn" href="/selectiedagen#aanmelden">Aanmelden</Link>
+              <Link className="btn ghost" href="/selectiedagen">Meer info</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="container home-spotlight">
+        <SponsorSpotlight seed="home" big />
+      </div>
+
+      <section className="section">
+        <div className="container">
+          <p className="eyebrow">Nieuwe dynamiek bij DSK</p>
+          <h2>Fitstarz <span className="gold">Training DNA</span> Method<sup className="tm">™</sup></h2>
+          <p className="lead">Fitstarz brengt een nieuwe dynamiek in de club: alle teams van DSK trainen volgens de methodieken van de Fitstarz Training DNA Method™, met een vast programma voor techniek, spelinzicht en fysieke training, afgestemd op elke leeftijd.</p>
+          <div className="btn-row"><a className="btn ghost" href={club.fitstarzUrl} target="_blank" rel="noopener noreferrer">Bezoek Fitstarz</a></div>
+          <div className="grid grid-4" style={{ marginTop: 36 }}>
+            {method.map((m) => (
+              <div key={m.n} className="card">
+                <div className="num gold">{m.n}</div>
+                <h3 style={{ marginTop: 12 }}>{m.title}</h3>
+                <p className="muted" style={{ margin: 0 }}>{m.text}</p>
+              </div>
+            ))}
+            <div className="card gold-edge">
+              <p className="eyebrow" style={{ marginBottom: 8 }}>Fitstarz Academy & Fitstarz Pro</p>
+              <h3>Analyse & volgsysteem</h3>
+              <p className="muted" style={{ margin: "0 0 14px" }}>Wedstrijdanalyse en het persoonlijk volgen van de ontwikkeling zijn voorbehouden aan spelers van de Fitstarz Academy en Fitstarz Pro. Die trajecten staan los van de club.</p>
+              <a href={club.fitstarzUrl} target="_blank" rel="noopener noreferrer" className="spotlight-cta">Meer over Fitstarz →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt">
         <div className="container">
           <p className="eyebrow">Snel naar</p>
           <h2>Wedstrijd&shy;centrum</h2>
@@ -111,47 +160,6 @@ export default async function Home() {
               Uitslagen en programma volgen de KNVB. Tot de koppeling live is: <a href={liveData.programma} target="_blank" rel="noopener noreferrer">programma op hvvdsk.nl</a>.
             </p>
           )}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container sd-banner">
-          <Image src="/img/selectiedagen-poster.jpg" alt="Poster selectiedagen DSK Fitstarz" width={440} height={660} />
-          <div>
-            <p className="eyebrow">Selectiedagen · U7 t/m U15</p>
-            <h2>Wij zijn op zoek naar <span className="gold">spelers</span></h2>
-            <p className="lead">Vier selectiedagen op zondag vanaf maart 2027, met doorgroei per selectiedag. Selectie voor seizoen 2027–2028.</p>
-            <div className="btn-row">
-              <Link className="btn" href="/selectiedagen#aanmelden">Aanmelden</Link>
-              <Link className="btn ghost" href="/selectiedagen">Meer info</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="container home-spotlight">
-        <SponsorSpotlight seed="home" big />
-      </div>
-
-      <section className="section alt">
-        <div className="container">
-          <p className="eyebrow">Nieuwe dynamiek bij DSK</p>
-          <h2>Fitstarz <span className="gold">Training DNA</span> Method<sup className="tm">™</sup></h2>
-          <p className="lead">Fitstarz brengt een nieuwe dynamiek in de club: alle teams van DSK trainen volgens de methodieken van de Fitstarz Training DNA Method™, met een vast programma voor techniek, spelinzicht en fysieke training, afgestemd op elke leeftijd.</p>
-          <div className="grid grid-4" style={{ marginTop: 36 }}>
-            {method.map((m) => (
-              <div key={m.n} className="card">
-                <div className="num gold">{m.n}</div>
-                <h3 style={{ marginTop: 12 }}>{m.title}</h3>
-                <p className="muted" style={{ margin: 0 }}>{m.text}</p>
-              </div>
-            ))}
-            <div className="card gold-edge">
-              <p className="eyebrow" style={{ marginBottom: 8 }}>Fitstarz Academy & Fitstarz Pro</p>
-              <h3>Analyse & volgsysteem</h3>
-              <p className="muted" style={{ margin: 0 }}>Wedstrijdanalyse en het persoonlijk volgen van de ontwikkeling zijn voorbehouden aan spelers van de Fitstarz Academy en Fitstarz Pro. Die trajecten staan los van de club.</p>
-            </div>
-          </div>
         </div>
       </section>
 
