@@ -32,7 +32,7 @@ export const contacts = [
   { role: "Kantinezaken", email: "kantine@hvvdsk.nl" },
   { role: "Sponsorzaken", email: "sponsoring@hvvdsk.nl" },
   { role: "Vertrouwenspersoon", email: "vertrouwenspersoon@hvvdsk.nl" },
-  { role: "Secretaris zaalvoetbal", email: "[zaal@hvvdsk.nl]" },
+  { role: "Secretaris zaalvoetbal", email: "zaal@hvvdsk.nl" },
 ];
 
 // hv = paginanummers op hvvdsk.nl voor [competitie, beker, uitslagen & programma] (tot de KNVB-koppeling er is)
