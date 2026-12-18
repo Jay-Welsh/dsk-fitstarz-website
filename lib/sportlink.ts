@@ -27,7 +27,11 @@ async function get(article: string, params: Record<string, string | number> = {}
       return null;
     }
     const data = await res.json();
-    return Array.isArray(data) ? data : null;
+    if (!Array.isArray(data)) {
+      console.error(`Sportlink ${article}: onverwacht antwoord`, JSON.stringify(data).slice(0, 200));
+      return null;
+    }
+    return data;
   } catch (e) {
     console.error(`Sportlink ${article}:`, e);
     return null;
@@ -46,7 +50,13 @@ export function f(row: Row, ...keys: string[]): string {
 // ---------- Teams ----------
 export type SlTeam = { teamcode: string; poulecode: string; teamnaam: string; competitie: string };
 
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/^dsk/, "");
+// "DSK JO12-1", "Dsk JO12-1 (zat)", "DSK 1 zaterdag" → "jo121" / "1"
+const norm = (s: string) =>
+  s.toLowerCase()
+    .replace(/\(.*?\)/g, "")
+    .replace(/\b(zaterdag|zondag|zat|zon|za|zo)\b/g, "")
+    .replace(/[^a-z0-9]/g, "")
+    .replace(/^(hvv)?dsk(fitstarz)?/, "");
 
 export async function getSportlinkTeams(): Promise<SlTeam[] | null> {
   const rows = await get("teams", { gebruiklokaleteamgegevens: "NEE" });
@@ -84,10 +94,11 @@ export type Match = {
 };
 
 function toMatch(r: Row): Match {
-  const iso = f(r, "kaledatum", "wedstrijddatum");
+  // kaledatum = "2019-03-30 00:00:00.00", wedstrijddatum = ISO; afgelastingen hebben alleen "datum" ("30 mrt.")
+  const raw = f(r, "kaledatum", "wedstrijddatum", "datumopgemaakt", "datum");
   return {
     code: f(r, "wedstrijdcode", "wedstrijdnummer"),
-    date: iso.slice(0, 10),
+    date: /^\d{4}-\d{2}-\d{2}/.test(raw) ? raw.slice(0, 10) : raw,
     time: f(r, "aanvangstijd", "tijd"),
     home: f(r, "thuisteam"),
     away: f(r, "uitteam"),
@@ -168,6 +179,10 @@ export function groupByDate(list: Match[]) {
   }
   for (const l of map.values()) l.sort((a, b) => a.time.localeCompare(b.time));
   return [...map.entries()];
+}
+
+export function normTeamName(s: string) {
+  return norm(s);
 }
 
 export function siteTeamFor(name: string) {

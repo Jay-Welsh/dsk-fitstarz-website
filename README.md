@@ -65,7 +65,8 @@ Lokaal kan het ook: `npm run import:sponsors` en `npm run import:gallery`. Opnie
 Komen uit **Sportlink Club.Dataservice**, dezelfde bron als voetbal.nl.
 1. Ledenadministratie: in Sportlink Club → Gebruikersbeheer → tabblad *Clubsite* staat de **client ID** (alleen als de module Club.Dataservice actief is).
 2. Zet die in Vercel als `SPORTLINK_CLIENT_ID` en redeploy.
-3. Programma, Uitslagen, Afgelastingen, de homepage en elke teampagina (programma, uitslagen, stand) vullen zich dan automatisch; elke 15 minuten ververst.
+3. Open **`/api/sportlink-status`** op de live site. Daar zie je of de koppeling werkt, hoeveel wedstrijden er binnenkomen en welke teams wel/niet gekoppeld zijn.
+4. Programma, Uitslagen, Afgelastingen, de homepage en elke teampagina (programma, uitslagen, stand) vullen zich dan automatisch; elke 15 minuten ververst.
 
 Teams worden op naam gekoppeld (bijv. "DSK JO12-1"). Wijkt een naam af in Sportlink, zet dan `sportlinkTeamcode` bij dat team in `lib/club.ts`.
 Zonder client ID tonen de pagina's de links naar hvvdsk.nl. Lokaal testen met voorbeelddata: `SPORTLINK_MOCK=1 npm run dev`.
