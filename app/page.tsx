@@ -8,7 +8,7 @@ import { getProgramma, getUitslagen } from "@/lib/sportlink";
 
 export const revalidate = 900;
 
-const tickerText = Array(8).fill(`DSK FITSTARZ ✦ ${club.tagline.toUpperCase()} ✦ `).join("");
+const tickerText = Array(6).fill(`DOOR SAMENSPEL KAMPIOEN ✦ DSK FITSTARZ ✦ ${club.tagline.toUpperCase()} ✦ `).join("");
 
 export default async function Home() {
   const [programma, uitslagen] = await Promise.all([getProgramma({ dagen: 14 }), getUitslagen({ dagen: 14 })]);
