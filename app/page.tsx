@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { club, method, teams, liveData, kernwaarden } from "@/lib/club";
+import { club, method, teams, liveData, kernwaarden, clubverhaal } from "@/lib/club";
 import { CtaBand } from "@/components/ui";
 import { SponsorGrid, SponsorSpotlight } from "@/components/Sponsors";
 import { MatchList, NextMatch } from "@/components/Matches";
@@ -101,11 +101,23 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="section alt">
+        <div className="container story">
+          <div>
+            <p className="eyebrow">Het clubverhaal</p>
+            <h2>{clubverhaal.title.split(" ").slice(0, -1).join(" ")} <span className="gold">{clubverhaal.title.split(" ").slice(-1)}</span></h2>
+          </div>
+          <div className="story-text">
+            {clubverhaal.text.map((t, i) => <p key={i} className={i === 0 ? "lead" : "muted"}>{t}</p>)}
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="container">
-          <p className="eyebrow">Waar wij voor staan</p>
-          <h2>Onze <span className="gold">kernwaarden</span></h2>
-          <p className="lead">Samen een club waar iedereen zich welkom voelt. Dit vragen we van spelers, ouders, trainers en bezoekers.</p>
+          <p className="eyebrow">Onze kernwaarden</p>
+          <h2>Door <span className="gold">Samenspel</span> Kampioen</h2>
+          <p className="lead">Daar staat DSK voor. Samen een club waar iedereen zich welkom voelt. Dit vragen we van spelers, ouders, trainers en bezoekers.</p>
           <div className="values" style={{ marginTop: 36 }}>
             {kernwaarden.map((k, i) => (
               <div key={k.title} className="value">
@@ -116,7 +128,7 @@ export default async function Home() {
             ))}
           </div>
           <p className="muted small" style={{ marginTop: 24 }}>
-            Uit het statuut normen en waarden van HVV DSK. Lees ook de <Link href="/huisregels">huisregels</Link> en de <Link href="/bestanden">gedragscode</Link>.
+            Gebaseerd op het statuut normen en waarden en de gedragscode van DSK. Lees ook de <Link href="/huisregels">huisregels</Link> en de <Link href="/bestanden">documenten</Link>.
           </p>
         </div>
       </section>

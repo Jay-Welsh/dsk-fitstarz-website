@@ -74,15 +74,24 @@ export const trainingTimes = [
   { day: "Donderdag", team: "DSK 2", time: "20.00 – 22.00" },
 ];
 
-// Kernwaarden uit het "Statuut normen en waarden" van HVV DSK (zie /bestanden).
+// DSK = "Door Samenspel Kampioen". Kernwaarden gebaseerd op het Statuut normen en waarden en de Gedragscode DSK (zie /bestanden).
 export const kernwaarden = [
-  { title: "Respect", text: "Voor iedereen: medespelers, tegenstanders, trainers, scheidsrechters en bezoekers." },
-  { title: "Geweldloosheid", text: "Verbaal en fysiek geweld tolereren we niet, op en buiten het veld." },
-  { title: "Aanspreekbaar", text: "We spreken elkaar aan op wat wel en niet kan, en we laten ons zelf ook aanspreken." },
-  { title: "Sportiviteit", text: "Sportief gedrag en een ambassadeursgeest: we laten zien waar DSK voor staat." },
-  { title: "Verantwoordelijkheid", text: "Voor je team en de club: zuinig op spullen, kleedkamers netjes, en meehelpen waar het kan." },
-  { title: "Voorbeeldfunctie", text: "Loyaal aan de club, met trainers en kader als voorbeeld voor de jeugd." },
+  { title: "Samenspel", text: "Het zit in onze naam: Door Samenspel Kampioen. We winnen en verliezen als team." },
+  { title: "Respect", text: "Voor iedereen: medespelers, tegenstanders, trainers, scheidsrechters en bezoekers. Geen geweld, geen discriminatie." },
+  { title: "Sportiviteit", text: "Fair play, beslissingen van de scheidsrechter accepteren en als ambassadeur laten zien waar DSK voor staat." },
+  { title: "Gelijke kansen", text: "Iedere speler krijgt dezelfde kansen en ongeveer evenveel speeltijd. Ouders moedigen positief aan." },
+  { title: "Verantwoordelijkheid", text: "Voor je team en de club: aanspreekbaar op gedrag, zuinig op spullen en kleedkamers netjes." },
+  { title: "Voel je welkom", text: "DSK draait op vrijwilligers. We waarderen iedereen die helpt, en wie wil helpen is welkom." },
 ];
+
+export const clubverhaal = {
+  title: "Ruim 100 jaar DSK",
+  text: [
+    "Al meer dan een eeuw voetballen jong en oud in Haarlem-Oost bij DSK: Door Samenspel Kampioen.",
+    "Begin 2023 stond de club voor de keuze: stoppen, of met nieuwe energie een doorstart maken. Samen met de leden, de gemeente Haarlem, Sport Support en de KNVB koos DSK voor de doorstart, met een sterker bestuur, een duidelijke organisatie en nieuwe partners.",
+    "Nu zetten we de volgende stap als DSK Fitstarz: clubvoetbal met de Fitstarz Training DNA Method™, zodat elke speler zich kan blijven ontwikkelen.",
+  ],
+};
 
 // Selectiedagen (van de poster). Data zelf invullen zodra ze bekend zijn.
 export const selectiedagen = {
