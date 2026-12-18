@@ -19,7 +19,6 @@ export const club = {
   },
   socials: [
     { label: "Facebook", href: "https://www.facebook.com/hvvdsk/" },
-    { label: "Instagram", href: "[INSTAGRAM-URL]" },
   ],
   legal: "© 2026 Voetbalvereniging DSK · KvK [NUMMER]",
 };
@@ -36,21 +35,28 @@ export const contacts = [
   { role: "Secretaris zaalvoetbal", email: "[zaal@hvvdsk.nl]" },
 ];
 
-export type Team = { slug: string; name: string; category: "Senioren" | "Jeugd"; trainer?: string };
+// hv = paginanummers op hvvdsk.nl voor [competitie, beker, uitslagen & programma] (tot de KNVB-koppeling er is)
+export type Team = { slug: string; name: string; category: "Senioren" | "Jeugd"; trainer?: string; hv: [number, number, number] };
+
+export const teamLinks = (t: Team) => [
+  { label: "Competitie", href: `https://www.hvvdsk.nl/${t.hv[0]}/competitie/` },
+  { label: "Beker", href: `https://www.hvvdsk.nl/${t.hv[1]}/beker/` },
+  { label: "Uitslagen & programma", href: `https://www.hvvdsk.nl/${t.hv[2]}/uitslagen--programma/` },
+];
 
 export const teams: Team[] = [
-  { slug: "dsk-1", name: "DSK 1", category: "Senioren" },
-  { slug: "dsk-2", name: "DSK 2", category: "Senioren" },
-  { slug: "dsk-3", name: "DSK 3", category: "Senioren" },
-  { slug: "jo17-1", name: "DSK JO17-1", category: "Jeugd" },
-  { slug: "jo14-1", name: "DSK JO14-1", category: "Jeugd" },
-  { slug: "jo13-1", name: "DSK JO13-1", category: "Jeugd" },
-  { slug: "jo12-1", name: "DSK JO12-1", category: "Jeugd" },
-  { slug: "jo12-2", name: "DSK JO12-2", category: "Jeugd" },
-  { slug: "jo11-1", name: "DSK JO11-1", category: "Jeugd" },
-  { slug: "jo10-1", name: "DSK JO10-1", category: "Jeugd" },
-  { slug: "jo8-1", name: "DSK JO8-1", category: "Jeugd" },
-  { slug: "mo13-1", name: "DSK MO13-1", category: "Jeugd" },
+  { slug: "dsk-1", name: "DSK 1", category: "Senioren", hv: [395, 396, 400] },
+  { slug: "dsk-2", name: "DSK 2", category: "Senioren", hv: [397, 398, 399] },
+  { slug: "dsk-3", name: "DSK 3", category: "Senioren", hv: [390, 391, 401] },
+  { slug: "jo17-1", name: "DSK JO17-1", category: "Jeugd", hv: [473, 474, 475] },
+  { slug: "jo14-1", name: "DSK JO14-1", category: "Jeugd", hv: [479, 480, 481] },
+  { slug: "jo13-1", name: "DSK JO13-1", category: "Jeugd", hv: [455, 456, 457] },
+  { slug: "jo12-1", name: "DSK JO12-1", category: "Jeugd", hv: [433, 458, 434] },
+  { slug: "jo12-2", name: "DSK JO12-2", category: "Jeugd", hv: [469, 470, 471] },
+  { slug: "jo11-1", name: "DSK JO11-1", category: "Jeugd", hv: [435, 459, 436] },
+  { slug: "jo10-1", name: "DSK JO10-1", category: "Jeugd", hv: [437, 460, 438] },
+  { slug: "jo8-1", name: "DSK JO8-1", category: "Jeugd", hv: [482, 483, 484] },
+  { slug: "mo13-1", name: "DSK MO13-1", category: "Jeugd", hv: [464, 465, 466] },
 ];
 
 // Overgenomen van hvvdsk.nl/207/trainingstijden (teamnamen zoals daar vermeld).
@@ -74,24 +80,30 @@ export const method = [
   { n: "04", title: "Spelersvolgsysteem", text: "Testresultaten en voortgang per speler in de app, inzichtelijk voor speler, ouder en trainer." },
 ];
 
-// Sponsoren zoals gelinkt op hvvdsk.nl — namen afgeleid van de domeinen, graag controleren.
-export const sponsors = [
-  { name: "Trampolineland", href: "https://www.trampolineland.nl" },
-  { name: "Bonne Louise", href: "https://www.bonne-louise.nl" },
-  { name: "Kennemerland", href: "https://www.kennemerland.nl" },
-  { name: "Magic Movers", href: "https://www.magicmovers.nl" },
-  { name: "Knoef Schoonmaakservice", href: "https://www.knoefschoonmaakservice.nl" },
-  { name: "Fonshof", href: "https://www.fonshof.nl" },
-  { name: "Frame Elektrotechniek", href: "https://www.frameelektrotechniek.nl" },
-  { name: "Montagebedrijf Van Waveren", href: "https://www.montagebedrijfvanwaveren.nl" },
-  { name: "De Nieuwe Meerpaal", href: "https://www.denieuwemeerpaal.nl" },
-  { name: "H. v.d. Boogaard", href: "https://www.hvdboogaard.com" },
-  { name: "AH Vos", href: "https://www.ah-vos.nl" },
-  { name: "Multimassage Haarlem", href: "https://www.multimassage-haarlem.nl" },
-  { name: "Basis Bedrijfskleding", href: "https://www.basisbedrijfskleding.nl" },
-  { name: "Global Asset Services", href: "https://www.globalassetservices.eu" },
-  { name: "Pannenkoekenparadijs", href: "https://www.pannenkoekenparadijs.nl" },
-  { name: "Mampaey", href: "https://www.mampaey.nl" },
+// Sponsoren van hvvdsk.nl (zelfde volgorde als de sponsorbalk daar). Links gecontroleerd op 18-12-2026.
+// logoId = nummer van het logo bij VoetbalAssist; de import-actie zet het in public/img/sponsors/<logoId>.png.
+// href: null = geen werkende website gevonden; dan tonen we het logo zonder link.
+export type Sponsor = { name: string; href: string | null; logoId: number; note?: string };
+
+export const sponsors: Sponsor[] = [
+  { name: "H. van den Boogaard", href: "https://hvdboogaard.com/", logoId: 44 },
+  { name: "The Family Bar Fuengirola", href: "https://www.facebook.com/thefamilybarfuengirola/", logoId: 38 },
+  { name: "Magic Movers", href: "https://magicmovers.nl/", logoId: 42 },
+  { name: "Mampaey", href: "https://www.mampaey.nl/home.html", logoId: 41 },
+  { name: "Frame Elektrotechniek", href: null, logoId: 24, note: "frameelektrotechniek.nl reageert niet" },
+  { name: "Trampolineland", href: "https://trampolineland.nl/", logoId: 23 },
+  { name: "Albert Heijn Vos", href: "https://www.ah-vos.nl/", logoId: 21 },
+  { name: "De Nieuwe Meerpaal", href: null, logoId: 47, note: "denieuwemeerpaal.nl stuurt door naar een ander bedrijf" },
+  { name: "Device Europe (Global Asset Services)", href: "https://www.globalassetservices.eu/", logoId: 45 },
+  { name: "Kennemerland", href: null, logoId: 39, note: "kennemerland.nl reageert niet" },
+  { name: "Fons Hof", href: "https://fonshof.nl/", logoId: 46 },
+  { name: "Montagebedrijf Van Waveren", href: "https://montagebedrijfvanwaveren.nl/", logoId: 25 },
+  { name: "Basis Bedrijfskleding", href: null, logoId: 49, note: "basisbedrijfskleding.nl reageert niet" },
+  { name: "Pannenkoekenparadijs Haarlem", href: "https://www.pannenkoekenparadijs.nl/", logoId: 22 },
+  { name: "Gevel- & onderhoudsbedrijf D. Smit", href: "https://www.oozo.nl/bedrijven/haarlem/2560530/gevel-onderhoudsbedrijf-d-smit", logoId: 50 },
+  { name: "Knoef Schoonmaakservice", href: "https://knoefschoonmaakservice.nl/", logoId: 43 },
+  { name: "Bonne Louise", href: null, logoId: 48, note: "bonne-louise.nl is een geparkeerd domein" },
+  // Multimassage Haarlem (logo 40) bewust weggelaten: link geeft 404 en de site is niet geschikt voor een jeugdclub.
 ];
 
 // hvvdsk.nl/365/contributie-2025-2026
@@ -150,13 +162,23 @@ export const liveData = {
   fotogalerij: "https://www.hvvdsk.nl/170/fotogalerij/",
 };
 
-export const nav = [
+export type NavItem = { href: string; label: string } | { label: string; children: { href: string; label: string }[] };
+
+export const nav: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/teams", label: "Teams" },
-  { href: "/programma", label: "Programma" },
-  { href: "/uitslagen", label: "Uitslagen" },
-  { href: "/afgelastingen", label: "Afgelastingen" },
+  { label: "Wedstrijden", children: [
+    { href: "/programma", label: "Programma" },
+    { href: "/uitslagen", label: "Uitslagen" },
+    { href: "/afgelastingen", label: "Afgelastingen" },
+  ] },
   { href: "/trainingstijden", label: "Trainingstijden" },
+  { label: "Club", children: [
+    { href: "/contributie", label: "Contributie 2025/2026" },
+    { href: "/huisregels", label: "Huisregels" },
+    { href: "/bestanden", label: "Bestanden" },
+    { href: "/fotogalerij", label: "Fotogalerij" },
+  ] },
   { href: "/contact", label: "Contact" },
 ];
 

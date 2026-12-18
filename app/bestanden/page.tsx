@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SponsorSpotlight } from "@/components/Sponsors";
 import { PageHero } from "@/components/ui";
 import { bestanden } from "@/lib/club";
 export const metadata: Metadata = { title: "Bestanden" };
@@ -17,6 +18,7 @@ export default function Page() {
           ))}
         </div>
       </section>
+      <div className="container spotlight-wrap"><SponsorSpotlight seed="bestanden" /></div>
     </>
   );
 }

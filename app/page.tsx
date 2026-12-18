@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { club, method, teams, liveData } from "@/lib/club";
-import { SponsorGrid, CtaBand } from "@/components/ui";
+import { CtaBand } from "@/components/ui";
+import { SponsorGrid } from "@/components/Sponsors";
 
 const tickerText = Array(8).fill(`DSK FITSTARZ ✦ ${club.tagline.toUpperCase()} ✦ `).join("");
 
@@ -55,6 +56,7 @@ export default function Home() {
               <ul className="link-list">
                 <li><Link href="/aanmelden">Aanmelden</Link></li>
                 <li><Link href="/contributie">Contributie</Link></li>
+                <li><Link href="/huisregels">Huisregels</Link></li>
                 <li><Link href="/contact">Contact</Link></li>
               </ul>
             </div>

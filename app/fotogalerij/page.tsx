@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SponsorSpotlight } from "@/components/Sponsors";
 import { PageHero } from "@/components/ui";
 import Gallery from "@/components/Gallery";
 import { liveData } from "@/lib/club";
@@ -25,6 +26,7 @@ export default function Page() {
           )}
         </div>
       </section>
+      <div className="container spotlight-wrap"><SponsorSpotlight seed="fotogalerij" /></div>
     </>
   );
 }

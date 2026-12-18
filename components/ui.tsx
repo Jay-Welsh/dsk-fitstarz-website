@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { sponsors } from "@/lib/club";
 
 export function PageHero({ eyebrow, title, gold, lead, children }: { eyebrow: string; title: string; gold?: string; lead?: string; children?: React.ReactNode }) {
   return (
@@ -11,16 +10,6 @@ export function PageHero({ eyebrow, title, gold, lead, children }: { eyebrow: st
         {children}
       </div>
     </section>
-  );
-}
-
-export function SponsorGrid() {
-  return (
-    <div className="sponsor-grid">
-      {sponsors.map((s) => (
-        <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a>
-      ))}
-    </div>
   );
 }
 

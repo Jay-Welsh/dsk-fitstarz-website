@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SponsorSpotlight } from "@/components/Sponsors";
 import { PageHero } from "@/components/ui";
 import SignupForm from "@/components/SignupForm";
 import { helpOptions } from "@/lib/club";
@@ -30,6 +31,7 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <div className="container spotlight-wrap"><SponsorSpotlight seed="aanmelden" /></div>
     </>
   );
 }

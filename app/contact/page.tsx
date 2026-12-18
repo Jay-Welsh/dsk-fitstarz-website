@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SponsorSpotlight } from "@/components/Sponsors";
 import { PageHero } from "@/components/ui";
 import { club, contacts } from "@/lib/club";
 export const metadata: Metadata = { title: "Contact" };
@@ -22,7 +23,10 @@ export default function Page() {
             <p className="eyebrow">Ons thuishonk</p>
             <h2>{club.location.park}</h2>
             <p className="lead" style={{ margin: 0 }}>{club.location.street}<br />{club.location.city}</p>
-            <div className="btn-row"><a className="btn" href={club.location.mapsUrl} target="_blank" rel="noopener noreferrer">Plan je route</a></div>
+            <div className="btn-row">
+              <a className="btn" href={club.location.mapsUrl} target="_blank" rel="noopener noreferrer">Plan je route</a>
+              <a className="btn ghost" href={club.socials[0].href} target="_blank" rel="noopener noreferrer">DSK op Facebook</a>
+            </div>
           </div>
           <div className="card">
             <dl className="facts">
@@ -33,6 +37,7 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <div className="container spotlight-wrap"><SponsorSpotlight seed="contact" /></div>
     </>
   );
 }

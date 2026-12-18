@@ -17,6 +17,9 @@ Next.js (App Router) + TypeScript, geen UI-framework. Klaar voor Vercel.
 | Contact | `/contact` |
 | Aanmelden | `/aanmelden` (+ API `/api/aanmelden`) |
 
+## Sponsoren
+Net als op hvvdsk.nl staan de sponsoren door de hele site: een sponsorbalk onderaan elke pagina, een uitgelichte sponsor op elke pagina (per pagina een andere) en het volledige overzicht op de homepage.
+
 ## Inhoud aanpassen
 Alle clubinformatie staat in **`lib/club.ts`**: teams, trainingstijden, contributie, huisregels, contacten, sponsoren, bestanden.
 Alles tussen `[haken]` moet nog ingevuld worden (sportpark, adres, KvK, trainers, Instagram).
@@ -53,13 +56,13 @@ Instellen in Vercel → Settings → Environment Variables:
 Optioneel worden aanmeldingen ook in Airtable gezet (`AIRTABLE_*`).
 Is er niets ingesteld, dan krijgt de bezoeker jeugdopleiding@hvvdsk.nl te zien en wordt er niets verstuurd.
 
-## Fotogalerij importeren van hvvdsk.nl
-GitHub → tabblad **Actions** → *Fotogalerij importeren van hvvdsk.nl* → **Run workflow**.
-De actie haalt alle foto's op, zet ze in `public/img/galerij/` en `lib/gallery.json`, en commit dat. Vercel deployt daarna vanzelf.
-Lokaal kan het ook: `npm run import:gallery`. Opnieuw draaien haalt alleen nieuwe foto's op.
+## Foto's en sponsorlogo's importeren van hvvdsk.nl
+GitHub → tabblad **Actions** → *Importeren van hvvdsk.nl (foto's + sponsorlogo's)* → **Run workflow**.
+De actie haalt alle foto's en sponsorlogo's op (`public/img/galerij/`, `public/img/sponsors/`) en commit dat. Vercel deployt daarna vanzelf.
+Lokaal kan het ook: `npm run import:sponsors` en `npm run import:gallery`. Opnieuw draaien haalt alleen nieuwe foto's op.
 
 ## Nog te doen
 - KNVB-koppeling voor programma, uitslagen, afgelastingen en standen (nu linken die pagina's door naar hvvdsk.nl)
-- Sponsorlogo's toevoegen (nu namen, afgeleid van de links op hvvdsk.nl; graag controleren)
+- Sponsoren zonder werkende website (`href: null` in `lib/club.ts`): Frame Elektrotechniek, Kennemerland, Basis Bedrijfskleding, De Nieuwe Meerpaal, Bonne Louise. Juiste link opvragen bij de sponsor.
 - Trainingstijden: teamnamen O9/O12/O13 komen van hvvdsk.nl; afstemmen op de JO-namen
 - Privacyverklaring

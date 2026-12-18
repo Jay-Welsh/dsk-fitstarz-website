@@ -25,9 +25,12 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <span>{club.legal} · <Link href="/privacy">Privacy</Link></span>
-          <span>
-            {club.socials.map((s, i) => (
-              <span key={s.label}>{i > 0 && " · "}<a href={s.href} rel="noopener noreferrer" target="_blank">{s.label}</a></span>
+          <span className="socials">
+            {club.socials.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="social-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg>
+                Volg DSK op {s.label}
+              </a>
             ))}
           </span>
         </div>

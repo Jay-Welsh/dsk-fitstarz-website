@@ -1,4 +1,4 @@
-name: Fotogalerij importeren van hvvdsk.nl
+name: Importeren van hvvdsk.nl (foto's + sponsorlogo's)
 
 on:
   workflow_dispatch:
@@ -18,10 +18,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/import-gallery.mjs "${{ github.event.inputs.max_id }}"
-      - name: Foto's committen
+      - name: Sponsorlogo's
+        run: node scripts/import-sponsors.mjs
+      - name: Fotogalerij
+        run: node scripts/import-gallery.mjs "${{ github.event.inputs.max_id }}"
+      - name: Committen
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add public/img/galerij lib/gallery.json
-          git diff --cached --quiet && echo "Geen nieuwe foto's" || (git commit -m "Fotogalerij geïmporteerd van hvvdsk.nl" && git push)
+          git add public/img/galerij public/img/sponsors lib/gallery.json lib/sponsor-logos.json
+          git diff --cached --quiet && echo "Niets nieuws" || (git commit -m "Foto's en sponsorlogo's geïmporteerd van hvvdsk.nl" && git push)

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SponsorSpotlight } from "@/components/Sponsors";
 import { teams } from "@/lib/club";
 import { PageHero } from "@/components/ui";
 
@@ -29,6 +30,7 @@ export default function TeamsPage() {
           </div>
         </section>
       ))}
+      <div className="container spotlight-wrap"><SponsorSpotlight seed="teams" /></div>
     </>
   );
 }

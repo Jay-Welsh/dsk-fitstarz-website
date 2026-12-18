@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SponsorSpotlight } from "@/components/Sponsors";
 import { PageHero } from "@/components/ui";
 import { contributie } from "@/lib/club";
 export const metadata: Metadata = { title: "Contributie" };
@@ -23,6 +24,7 @@ export default function Page() {
           <div className="btn-row"><Link className="btn" href="/aanmelden">Aanmelden</Link></div>
         </div>
       </section>
+      <div className="container spotlight-wrap"><SponsorSpotlight seed="contributie" /></div>
     </>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SponsorBar } from "@/components/Sponsors";
 import { club } from "@/lib/club";
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">Naar inhoud</a>
         <Header />
         <main id="main">{children}</main>
+        <SponsorBar />
         <Footer />
       </body>
     </html>

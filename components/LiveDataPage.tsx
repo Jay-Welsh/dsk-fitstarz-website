@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/ui";
+import { SponsorSpotlight } from "@/components/Sponsors";
 
 export default function LiveDataPage({ eyebrow, title, gold, lead, source }: { eyebrow: string; title: string; gold: string; lead: string; source: string }) {
   return (
@@ -15,6 +16,7 @@ export default function LiveDataPage({ eyebrow, title, gold, lead, source }: { e
               <a className="btn" href={source} target="_blank" rel="noopener noreferrer">Bekijk op hvvdsk.nl</a>
             </div>
           </div>
+          <SponsorSpotlight seed={title + gold} />
         </div>
       </section>
     </>

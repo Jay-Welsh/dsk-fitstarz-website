@@ -2,16 +2,28 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nav } from "@/lib/club";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [sub, setSub] = useState<string | null>(null);
   const path = usePathname();
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => { setOpen(false); setSub(null); }, [path]);
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) setSub(null); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSub(null); };
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("click", onClick); document.removeEventListener("keydown", onKey); };
+  }, []);
+
   return (
     <header className="header">
       <div className="container header-inner">
-        <Link href="/" className="brand" onClick={() => setOpen(false)}>
+        <Link href="/" className="brand">
           <Image src="/img/logo-dsk-fitstarz.png" alt="" width={48} height={48} priority />
           <span>DSK <span className="gold">Fitstarz</span></span>
         </Link>
@@ -26,13 +38,30 @@ export default function Header() {
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
           </svg>
         </button>
-        <nav id="hoofdmenu" className={`nav${open ? " open" : ""}`} aria-label="Hoofdmenu">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined} onClick={() => setOpen(false)}>
-              {n.label}
-            </Link>
-          ))}
-          <Link href="/aanmelden" className="btn" onClick={() => setOpen(false)}>Aanmelden</Link>
+        <nav id="hoofdmenu" ref={navRef} className={`nav${open ? " open" : ""}`} aria-label="Hoofdmenu">
+          {nav.map((n) =>
+            "children" in n ? (
+              <div key={n.label} className={`nav-group${sub === n.label ? " show" : ""}`}>
+                <button
+                  className="nav-group-btn"
+                  aria-expanded={sub === n.label}
+                  onClick={() => setSub((s) => (s === n.label ? null : n.label))}
+                  data-active={n.children.some((c) => c.href === path) || undefined}
+                >
+                  {n.label}
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                </button>
+                <div className="nav-sub">
+                  {n.children.map((c) => (
+                    <Link key={c.href} href={c.href} aria-current={path === c.href ? "page" : undefined}>{c.label}</Link>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</Link>
+            ),
+          )}
+          <Link href="/aanmelden" className="btn">Aanmelden</Link>
         </nav>
       </div>
     </header>

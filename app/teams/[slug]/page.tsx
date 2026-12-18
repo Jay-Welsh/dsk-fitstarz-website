@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { teams, trainingTimes } from "@/lib/club";
+import { teams, trainingTimes, teamLinks } from "@/lib/club";
+import { SponsorSpotlight } from "@/components/Sponsors";
 import { PageHero } from "@/components/ui";
 
 export function generateStaticParams() {
@@ -26,13 +27,16 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
         <p className="muted">Trainer: {team.trainer ?? "[NAAM TRAINER]"}</p>
       </PageHero>
       <section className="section">
-        <div className="container grid grid-3">
-          {["Competitie", "Beker", "Uitslagen & programma"].map((label) => (
-            <div key={label} className="card">
-              <h3>{label}</h3>
-              <p className="muted" style={{ margin: 0 }}>[Stand en wedstrijden uit de KNVB-koppeling]</p>
-            </div>
-          ))}
+        <div className="container">
+          <div className="grid grid-3">
+            {teamLinks(team).map((l) => (
+              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="card team-card">
+                <h3>{l.label}</h3>
+                <span className="muted">Stand en wedstrijden (via hvvdsk.nl tot de KNVB-koppeling live is) →</span>
+              </a>
+            ))}
+          </div>
+          <SponsorSpotlight seed={team.slug} label={`Sponsor van ${team.name}`} />
         </div>
       </section>
       <section className="section alt">
