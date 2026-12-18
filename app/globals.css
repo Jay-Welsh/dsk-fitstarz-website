@@ -306,3 +306,11 @@ a.m-team:hover { text-decoration: underline; }
 .contact-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; min-height: 140px; padding: 24px 18px; }
 .contact-card .eyebrow { margin: 0; letter-spacing: .16em; font-size: 13px; max-width: 100%; overflow-wrap: anywhere; }
 .contact-mail { font-weight: 600; font-size: 15px; max-width: 100%; overflow-wrap: break-word; }
+
+.spotlight-text { margin: 6px 0 8px; font-size: 17px; color: var(--text); }
+.home-spotlight { padding: 48px 20px 8px; }
+.home-spotlight .spotlight { margin-top: 0; }
+.spotlight-big .spotlight-inner { padding: 28px 32px; gap: 32px; }
+.spotlight-big .spotlight-logo { width: 200px; height: 140px; }
+.spotlight-big .spotlight-logo img { max-height: 120px; }
+.spotlight-big .spotlight-name { font-size: clamp(30px, 4vw, 44px); }

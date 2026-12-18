@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { club, method, teams, liveData, kernwaarden } from "@/lib/club";
 import { CtaBand } from "@/components/ui";
-import { SponsorGrid } from "@/components/Sponsors";
+import { SponsorGrid, SponsorSpotlight } from "@/components/Sponsors";
 import { MatchList, NextMatch } from "@/components/Matches";
 import { getProgramma, getUitslagen } from "@/lib/sportlink";
 
@@ -35,6 +35,10 @@ export default async function Home() {
       </section>
 
       <div className="ticker" aria-hidden="true"><div className="ticker-track">{tickerText}{tickerText}</div></div>
+
+      <div className="container home-spotlight">
+        <SponsorSpotlight seed="home" big />
+      </div>
 
       <section className="section">
         <div className="container">

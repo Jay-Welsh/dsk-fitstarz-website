@@ -1,9 +1,6 @@
-import { sponsors, type Sponsor } from "@/lib/club";
-import logos from "@/lib/sponsor-logos.json";
+import { getSponsors, pickSpotlight, type SiteSponsor } from "@/lib/beheer";
 
-const logoFile = (s: Sponsor): string | undefined => (logos as Record<string, string>)[String(s.logoId)];
-
-function SponsorLink({ s, className, children }: { s: Sponsor; className: string; children: React.ReactNode }) {
+function SponsorLink({ s, className, children }: { s: SiteSponsor; className: string; children: React.ReactNode }) {
   if (!s.href) return <div className={className}>{children}</div>;
   return (
     <a className={className} href={s.href} target="_blank" rel="sponsored noopener noreferrer" aria-label={`${s.name} (opent in nieuw tabblad)`}>
@@ -12,20 +9,20 @@ function SponsorLink({ s, className, children }: { s: Sponsor; className: string
   );
 }
 
-function Mark({ s, size }: { s: Sponsor; size: number }) {
-  const file = logoFile(s);
-  return file ? (
+function Mark({ s, size }: { s: SiteSponsor; size: number }) {
+  return s.logo ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={`/img/sponsors/${file}`} alt={s.name} width={size} height={size} loading="lazy" />
+    <img src={s.logo} alt={s.name} width={size} height={size} loading="lazy" />
   ) : (
     <span className="sponsor-name">{s.name}</span>
   );
 }
 
 /** Balk met alle sponsoren, onderaan elke pagina (zoals op hvvdsk.nl). */
-export function SponsorBar() {
-  const row = sponsors.map((s) => (
-    <SponsorLink key={s.logoId} s={s} className="sponsor-chip">
+export async function SponsorBar() {
+  const list = await getSponsors();
+  const row = list.map((s) => (
+    <SponsorLink key={s.name} s={s} className="sponsor-chip">
       <Mark s={s} size={64} />
     </SponsorLink>
   ));
@@ -44,18 +41,18 @@ export function SponsorBar() {
   );
 }
 
-/** Eén uitgelichte sponsor in de pagina. `seed` kiest per pagina steeds een andere sponsor. */
-export function SponsorSpotlight({ seed, label = "Sponsor in de spotlight" }: { seed: string; label?: string }) {
-  let h = 0;
-  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const s = sponsors[h % sponsors.length];
+/** Uitgelichte sponsor. Het bestuur kiest wie (Spotlight = ja in de sheet); `seed` wisselt per pagina als er meerdere zijn. */
+export async function SponsorSpotlight({ seed, label = "Sponsor in de spotlight", big = false }: { seed: string; label?: string; big?: boolean }) {
+  const s = pickSpotlight(await getSponsors(), seed);
+  if (!s) return null;
   return (
-    <aside className="spotlight" aria-label={label}>
+    <aside className={`spotlight${big ? " spotlight-big" : ""}`} aria-label={label}>
       <SponsorLink s={s} className="spotlight-inner">
-        <div className="spotlight-logo"><Mark s={s} size={96} /></div>
+        <div className="spotlight-logo"><Mark s={s} size={big ? 160 : 96} /></div>
         <div>
           <p className="eyebrow" style={{ marginBottom: 4 }}>{label}</p>
           <p className="spotlight-name">{s.name}</p>
+          {s.spotlightText && <p className="spotlight-text">{s.spotlightText}</p>}
           {s.href && <span className="spotlight-cta">Bezoek website →</span>}
         </div>
       </SponsorLink>
@@ -64,11 +61,12 @@ export function SponsorSpotlight({ seed, label = "Sponsor in de spotlight" }: { 
 }
 
 /** Volledig overzicht (homepage). */
-export function SponsorGrid() {
+export async function SponsorGrid() {
+  const list = await getSponsors();
   return (
     <div className="sponsor-grid">
-      {sponsors.map((s) => (
-        <SponsorLink key={s.logoId} s={s} className="sponsor-tile">
+      {list.map((s) => (
+        <SponsorLink key={s.name} s={s} className="sponsor-tile">
           <Mark s={s} size={88} />
         </SponsorLink>
       ))}

@@ -56,6 +56,11 @@ Instellen in Vercel → Settings → Environment Variables:
 Optioneel worden aanmeldingen ook in Airtable gezet (`AIRTABLE_*`).
 Is er niets ingesteld, dan krijgt de bezoeker jeugdopleiding@hvvdsk.nl te zien en wordt er niets verstuurd.
 
+## Sponsoren zelf beheren (bestuur)
+Via een Google Sheet: welke sponsoren, links, en wie er **in de spotlight** staat (met eigen tekst).
+Handleiding: [`docs/beheer/HANDLEIDING.md`](docs/beheer/HANDLEIDING.md). Sjabloon: `docs/beheer/sponsoren.csv`.
+Zet de gepubliceerde CSV-link in Vercel als `SPONSOREN_CSV_URL`. Zonder sheet gebruikt de site de lijst in `lib/club.ts`.
+
 ## Sponsorlogo's
 Gaan vanzelf: bij elke wijziging in de sponsorlijst (`lib/club.ts`) haalt de GitHub-actie *Sponsorlogo's ophalen* de logo's op,
 eerst van hvvdsk.nl, anders van de website van de sponsor. Geen logo gevonden? Dan staat de naam in het blokje.
