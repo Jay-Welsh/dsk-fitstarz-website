@@ -36,6 +36,21 @@ export default async function Home() {
 
       <div className="ticker" aria-hidden="true"><div className="ticker-track">{tickerText}{tickerText}</div></div>
 
+      <section className="section">
+        <div className="container sd-banner">
+          <Image src="/img/selectiedagen-poster.jpg" alt="Poster selectiedagen DSK Fitstarz" width={440} height={660} />
+          <div>
+            <p className="eyebrow">Selectiedagen · U7 t/m U15</p>
+            <h2>Wij zijn op zoek naar <span className="gold">spelers</span></h2>
+            <p className="lead">Vier selectiedagen op zondag vanaf maart 2027, met doorgroei per selectiedag. Selectie voor seizoen 2027–2028.</p>
+            <div className="btn-row">
+              <Link className="btn" href="/selectiedagen#aanmelden">Aanmelden</Link>
+              <Link className="btn ghost" href="/selectiedagen">Meer info</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div className="container home-spotlight">
         <SponsorSpotlight seed="home" big />
       </div>

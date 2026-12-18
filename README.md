@@ -43,6 +43,10 @@ git push -u origin main
 Vercel → Add New Project → importeer de repo → Framework: Next.js → Deploy.
 Zet daarna in Vercel → Settings → Environment Variables de waarden uit `.env.example`.
 
+## Selectiedagen
+Pagina `/selectiedagen` met poster, info en aanmeldformulier (ook op de homepage uitgelicht). Aanmeldingen gaan per mail naar
+`AANMELDING_TO` (zelfde Gmail-instelling als het lidmaatschapsformulier). Data en tijden invullen in `lib/club.ts` → `selectiedagen.dates`.
+
 ## Aanmeldformulier
 Op de site staat **jeugdopleiding@hvvdsk.nl**. Aanmeldingen via het formulier gaan rechtstreeks als e-mail naar **dskfitstarz.jeugdopleiding@gmail.com**, verstuurd via datzelfde Gmail-account.
 Let op: stel bij de beheerder van het domein hvvdsk.nl een doorsturing in van jeugdopleiding@hvvdsk.nl naar de Gmail, anders komen mails van bezoekers aan dat adres niet aan.

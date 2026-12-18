@@ -84,6 +84,19 @@ export const kernwaarden = [
   { title: "Voorbeeldfunctie", text: "Loyaal aan de club, met trainers en kader als voorbeeld voor de jeugd." },
 ];
 
+// Selectiedagen (van de poster). Data zelf invullen zodra ze bekend zijn.
+export const selectiedagen = {
+  ages: "U7 t/m U15",
+  categories: ["U7", "U8", "U9", "U10", "U11", "U12", "U13", "U14", "U15"],
+  start: "Maart 2027",
+  count: "4 selectiedagen",
+  countSub: "4 zondagen",
+  growth: "Doorgroei",
+  growthSub: "per selectiedag",
+  forSeason: "seizoen 2027–2028",
+  dates: [] as { label: string; date: string; time?: string }[], // bijv. { label: "Selectiedag 1", date: "Zondag 7 maart 2027", time: "10.00 – 12.00" }
+};
+
 export const method = [
   { n: "01", title: "Techniek & spelinzicht", text: "Balbeheersing, positiespel en beslissingen nemen onder druk, per leeftijdsgroep opgebouwd." },
   { n: "02", title: "Fysiek & snelheid", text: "Sprint-, kracht- en stabiliteitstraining van Fitstarz, veilig afgestemd op groeiende spelers." },
@@ -184,6 +197,7 @@ export const nav: NavItem[] = [
     { href: "/afgelastingen", label: "Afgelastingen" },
   ] },
   { href: "/trainingstijden", label: "Trainingstijden" },
+  { href: "/selectiedagen", label: "Selectiedagen" },
   { label: "Club", children: [
     { href: "/contributie", label: "Contributie 2025/2026" },
     { href: "/huisregels", label: "Huisregels" },
@@ -196,5 +210,5 @@ export const nav: NavItem[] = [
 export const footerNav = [
   { title: "Wedstrijden", links: [["/teams", "Teams"], ["/programma", "Programma"], ["/uitslagen", "Uitslagen"], ["/afgelastingen", "Afgelastingen"]] },
   { title: "Club", links: [["/trainingstijden", "Trainingstijden"], ["/contributie", "Contributie"], ["/huisregels", "Huisregels"], ["/bestanden", "Bestanden"]] },
-  { title: "Contact", links: [["/fotogalerij", "Fotogalerij"], ["/contact", "Contact"], ["/aanmelden", "Aanmelden"]] },
+  { title: "Contact", links: [["/selectiedagen", "Selectiedagen"], ["/fotogalerij", "Fotogalerij"], ["/contact", "Contact"], ["/aanmelden", "Aanmelden"]] },
 ] as const;

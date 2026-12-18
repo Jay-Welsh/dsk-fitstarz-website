@@ -43,7 +43,7 @@ h1, h2, h3, .display {
   letter-spacing: 0.01em;
   margin: 0 0 16px;
 }
-h1 { font-size: clamp(48px, 9vw, 112px); }
+h1 { font-size: clamp(38px, 10.5vw, 112px); overflow-wrap: anywhere; hyphens: auto; }
 h2 { font-size: clamp(36px, 5vw, 60px); }
 h3 { font-size: 26px; }
 .gold { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -314,3 +314,20 @@ a.m-team:hover { text-decoration: underline; }
 .spotlight-big .spotlight-logo { width: 200px; height: 140px; }
 .spotlight-big .spotlight-logo img { max-height: 120px; }
 .spotlight-big .spotlight-name { font-size: clamp(30px, 4vw, 44px); }
+
+/* Selectiedagen */
+.sd-facts { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--gold-dark); border-radius: var(--radius); overflow: hidden; background: linear-gradient(180deg, rgba(212,169,55,.08), transparent); }
+.sd-fact { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 28px 16px; border-right: 1px solid var(--line); }
+.sd-fact:last-child { border-right: 0; }
+.sd-fact strong { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: clamp(16px, 2vw, 22px); line-height: 1.05; overflow-wrap: anywhere; max-width: 100%; }
+.sd-fact span:not(.gold-icon) { color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+.gold-icon { color: var(--gold); }
+@media (max-width: 760px) { .sd-facts { grid-template-columns: 1fr 1fr; } .sd-fact:nth-child(2) { border-right: 0; } .sd-fact:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+.sd-steps { margin: 16px 0 0; padding-left: 22px; display: grid; gap: 12px; }
+.sd-steps li::marker { color: var(--gold); font-weight: 800; }
+.sd-poster { width: 100%; max-width: 560px; justify-self: center; border-radius: var(--radius); border: 1px solid var(--gold-dark); box-shadow: 0 0 60px rgba(212,169,55,.18); }
+.form-set { border: 0; padding: 0; margin: 0 0 8px; display: grid; gap: 14px; }
+.form-set legend { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 20px; color: var(--gold-light); margin-bottom: 10px; }
+.sd-banner { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; }
+.sd-banner img { border-radius: 12px; border: 1px solid var(--gold-dark); }
+@media (max-width: 700px) { .sd-banner { grid-template-columns: 1fr; } .sd-banner img { max-width: 220px; } }
