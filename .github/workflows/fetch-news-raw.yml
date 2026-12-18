@@ -1,0 +1,28 @@
+name: Nieuws ophalen van hvvdsk.nl (ruw)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch-news-raw.mjs
+      - .github/workflows/fetch-news-raw.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-news-raw.mjs
+      - name: Committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A import-cache public/img/nieuws || true
+          git diff --cached --quiet && echo "Niets" || (git commit -m "Nieuws van hvvdsk.nl opgehaald (ruw)" && git pull --rebase && git push)
