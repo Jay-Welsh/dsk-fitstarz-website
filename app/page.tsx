@@ -37,8 +37,8 @@ export default async function Home() {
       <section className="story-hero">
         <div className="container story-grid">
           <figure className="story-photo">
-            <Image src="/img/clubverhaal.jpg" alt="Wedstrijd op het sportpark van DSK in Haarlem-Oost" width={800} height={537} sizes="(max-width: 860px) 100vw, 600px" />
-            <figcaption>Sportpark DSK, Haarlem-Oost</figcaption>
+            <Image src="/img/clubverhaal.jpg" alt="Speler van DSK Fitstarz in het zwart-gouden tenue aan de bal" width={1536} height={1024} sizes="(max-width: 860px) 100vw, 640px" />
+            <figcaption>DSK Fitstarz · Haarlem-Oost</figcaption>
           </figure>
           <div>
             <p className="eyebrow">Het clubverhaal</p>
