@@ -66,12 +66,24 @@ async function fromWebsite(href) {
 await mkdir(OUT, { recursive: true });
 for (const f of await readdir(OUT)) if (f !== ".gitkeep") await unlink(`${OUT}/${f}`);
 
+// Witranden rond het logo wegsnijden (sharp wordt in de GitHub-actie geïnstalleerd; lokaal optioneel).
+let sharp = null;
+try { sharp = (await import("sharp")).default; } catch { console.log("(sharp niet beschikbaar: logo's niet bijgesneden)"); }
+async function trim(img) {
+  if (!sharp || img.ext === "svg") return img;
+  try {
+    const buf = await sharp(img.buf).trim({ threshold: 18 }).png().toBuffer();
+    return { buf, ext: "png" };
+  } catch { return img; }
+}
+
 const logos = {};
 for (const s of sponsors) {
   let img = await fromVoetbalAssist(s.logoId);
   let bron = "hvvdsk.nl";
   if (!img) { img = await fromWebsite(s.href); bron = "website sponsor"; }
   if (!img) { console.log(`✗ ${s.name}: geen logo gevonden (naam wordt getoond)`); continue; }
+  img = await trim(img);
   const file = `${s.logoId}.${img.ext}`;
   await writeFile(`${OUT}/${file}`, img.buf);
   logos[s.logoId] = file;

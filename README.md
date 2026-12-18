@@ -78,6 +78,7 @@ Zonder client ID tonen de pagina's de links naar hvvdsk.nl. Lokaal testen met vo
 
 ## Nog te doen
 - Sportlink client ID opvragen en in Vercel zetten (zie hierboven)
-- Sponsoren zonder werkende website (`href: null` in `lib/club.ts`): Frame Elektrotechniek, Kennemerland, Basis Bedrijfskleding, De Nieuwe Meerpaal, Bonne Louise. Juiste link opvragen bij de sponsor.
+- Sponsoren zonder werkende website (`href: null` in `lib/club.ts`): De Nieuwe Meerpaal, Bonne Louise. Juiste link opvragen bij de sponsor.
+- Even zelf aanklikken: Frame Elektrotechniek, Tandartspraktijk Kennemerland, Basis Bedrijfskleding (waren vanaf de testomgeving niet bereikbaar).
 - Trainingstijden: teamnamen O9/O12/O13 komen van hvvdsk.nl; afstemmen op de JO-namen
 - Privacyverklaring

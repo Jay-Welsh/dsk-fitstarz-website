@@ -301,3 +301,8 @@ a.m-team:hover { text-decoration: underline; }
 .value p { margin: 0; }
 .value-num { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 20px; letter-spacing: .1em; }
 .tm { font-size: .4em; vertical-align: super; margin-left: 2px; font-style: normal; }
+
+/* Contactblokken: rol boven, e-mail gecentreerd en altijd binnen het blok */
+.contact-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; min-height: 140px; padding: 24px 18px; }
+.contact-card .eyebrow { margin: 0; letter-spacing: .16em; font-size: 13px; max-width: 100%; overflow-wrap: anywhere; }
+.contact-mail { font-weight: 600; font-size: 15px; max-width: 100%; overflow-wrap: break-word; }

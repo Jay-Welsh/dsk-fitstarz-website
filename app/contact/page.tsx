@@ -10,9 +10,9 @@ export default function Page() {
       <section className="section">
         <div className="container grid grid-3">
           {contacts.map((c) => (
-            <div key={c.role} className="card">
-              <p className="eyebrow" style={{ marginBottom: 6 }}>{c.role}</p>
-              {c.email.startsWith("[") ? <span className="muted">{c.email}</span> : <a href={`mailto:${c.email}`} style={{ fontWeight: 600 }}>{c.email}</a>}
+            <div key={c.role} className="card contact-card">
+              <p className="eyebrow">{c.role}</p>
+              {c.email.startsWith("[") ? <span className="muted contact-mail">{c.email}</span> : <a href={`mailto:${c.email}`} className="contact-mail">{c.email.split("@")[0]}<wbr />@{c.email.split("@")[1]}</a>}
             </div>
           ))}
         </div>
