@@ -41,7 +41,8 @@ Vercel → Add New Project → importeer de repo → Framework: Next.js → Depl
 Zet daarna in Vercel → Settings → Environment Variables de waarden uit `.env.example`.
 
 ## Aanmeldformulier
-Elke aanmelding gaat als e-mail naar **dskfitstarz.jeugdopleiding@gmail.com**, verstuurd via datzelfde Gmail-account.
+Op de site staat **jeugdopleiding@hvvdsk.nl**. Aanmeldingen via het formulier gaan rechtstreeks als e-mail naar **dskfitstarz.jeugdopleiding@gmail.com**, verstuurd via datzelfde Gmail-account.
+Let op: stel bij de beheerder van het domein hvvdsk.nl een doorsturing in van jeugdopleiding@hvvdsk.nl naar de Gmail, anders komen mails van bezoekers aan dat adres niet aan.
 Antwoorden op die mail gaat direct naar de aanmelder (reply-to).
 
 Instellen in Vercel → Settings → Environment Variables:
@@ -50,7 +51,7 @@ Instellen in Vercel → Settings → Environment Variables:
 3. Vul `GMAIL_USER`, `GMAIL_APP_PASSWORD` en `AANMELDING_TO` in (zie `.env.example`) en redeploy.
 
 Optioneel worden aanmeldingen ook in Airtable gezet (`AIRTABLE_*`).
-Is er niets ingesteld, dan krijgt de bezoeker het e-mailadres van de jeugdopleiding te zien en wordt er niets verstuurd.
+Is er niets ingesteld, dan krijgt de bezoeker jeugdopleiding@hvvdsk.nl te zien en wordt er niets verstuurd.
 
 ## Nog te doen
 - KNVB-koppeling voor programma, uitslagen, afgelastingen en standen (nu linken die pagina's door naar hvvdsk.nl)

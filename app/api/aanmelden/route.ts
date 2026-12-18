@@ -16,7 +16,8 @@ const LABELS: Aanmelding = {
   helpen: "Kan DSK helpen met",
 };
 
-const FALLBACK_EMAIL = "dskfitstarz.jeugdopleiding@gmail.com";
+// Publiek adres; stuurt door naar de Gmail van de jeugdopleiding (doorsturing instellen bij de domeinbeheerder).
+const FALLBACK_EMAIL = "jeugdopleiding@hvvdsk.nl";
 
 // Stuurt de aanmelding als e-mail via Gmail (SMTP met een app-wachtwoord).
 async function sendMail(a: Aanmelding) {
