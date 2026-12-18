@@ -137,7 +137,7 @@ export default async function Home() {
         <div className="container">
           <p className="eyebrow">Zo trainen wij</p>
           <h2>Fitstarz <span className="gold">Training DNA</span> Method<sup className="tm">™</sup></h2>
-          <p className="lead">Alle teams van DSK Fitstarz trainen volgens de methodieken van de Fitstarz Training DNA Method™: een vast programma, wedstrijdanalyse en een volgsysteem waarin elke speler zijn eigen groei ziet.</p>
+          <p className="lead">Alle teams van DSK Fitstarz trainen volgens de methodieken van de Fitstarz Training DNA Method™: een vast trainingsprogramma met techniek, spelinzicht en fysieke training, afgestemd op elke leeftijd.</p>
           <div className="grid grid-4" style={{ marginTop: 36 }}>
             {method.map((m) => (
               <div key={m.n} className="card">
@@ -146,6 +146,11 @@ export default async function Home() {
                 <p className="muted" style={{ margin: 0 }}>{m.text}</p>
               </div>
             ))}
+            <div className="card gold-edge">
+              <p className="eyebrow" style={{ marginBottom: 8 }}>Fitstarz Academy & Fitstarz Pro</p>
+              <h3>Analyse & volgsysteem</h3>
+              <p className="muted" style={{ margin: 0 }}>Wedstrijdanalyse en het persoonlijk volgen van de ontwikkeling zijn voorbehouden aan spelers van de Fitstarz Academy en Fitstarz Pro. Die trajecten staan los van de club.</p>
+            </div>
           </div>
         </div>
       </section>

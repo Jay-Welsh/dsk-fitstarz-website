@@ -109,8 +109,7 @@ export const selectiedagen = {
 export const method = [
   { n: "01", title: "Techniek & spelinzicht", text: "Balbeheersing, positiespel en beslissingen nemen onder druk, per leeftijdsgroep opgebouwd." },
   { n: "02", title: "Fysiek & snelheid", text: "Sprint-, kracht- en stabiliteitstraining van Fitstarz, veilig afgestemd op groeiende spelers." },
-  { n: "03", title: "Wedstrijdanalyse", text: "Video en gameplan voor elke wedstrijd: tegenstander, speelwijze, standaardsituaties en doelen." },
-  { n: "04", title: "Spelersvolgsysteem", text: "Testresultaten en voortgang per speler in de app, inzichtelijk voor speler, ouder en trainer." },
+  { n: "03", title: "Plezier & ontwikkeling", text: "Elke training is opgebouwd per leeftijdsgroep, zodat iedere speler met plezier beter wordt." },
 ];
 
 // Sponsoren van hvvdsk.nl (zelfde volgorde als de sponsorbalk daar). Links gecontroleerd op 18-12-2026.
