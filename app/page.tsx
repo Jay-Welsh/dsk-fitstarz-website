@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { club, method, teams, liveData } from "@/lib/club";
+import { club, method, teams, liveData, kernwaarden } from "@/lib/club";
 import { CtaBand } from "@/components/ui";
 import { SponsorGrid } from "@/components/Sponsors";
 import { MatchList, NextMatch } from "@/components/Matches";
@@ -23,7 +23,7 @@ export default async function Home() {
               Powerful<br />beyond<br /><span className="gold">measure.</span>
             </h1>
             <p className="lead">
-              Clubvoetbal van DSK, getraind volgens de Fitstarz-methode. Plezier voorop, en elke speler beter maken.
+              Clubvoetbal van DSK, getraind volgens de Fitstarz Training DNA Method™. Plezier voorop, en elke speler beter maken.
             </p>
             <div className="btn-row">
               <Link className="btn" href="/aanmelden">Aanmelden</Link>
@@ -82,11 +82,31 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="section">
+        <div className="container">
+          <p className="eyebrow">Waar wij voor staan</p>
+          <h2>Onze <span className="gold">kernwaarden</span></h2>
+          <p className="lead">Samen een club waar iedereen zich welkom voelt. Dit vragen we van spelers, ouders, trainers en bezoekers.</p>
+          <div className="values" style={{ marginTop: 36 }}>
+            {kernwaarden.map((k, i) => (
+              <div key={k.title} className="value">
+                <span className="value-num gold">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{k.title}</h3>
+                <p className="muted">{k.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="muted small" style={{ marginTop: 24 }}>
+            Uit het statuut normen en waarden van HVV DSK. Lees ook de <Link href="/huisregels">huisregels</Link> en de <Link href="/bestanden">gedragscode</Link>.
+          </p>
+        </div>
+      </section>
+
       <section className="section alt">
         <div className="container">
           <p className="eyebrow">Zo trainen wij</p>
-          <h2>De <span className="gold">Fitstarz</span>-methode</h2>
-          <p className="lead">Een vast programma, wedstrijdanalyse en een volgsysteem waarin elke speler zijn eigen groei ziet.</p>
+          <h2>Fitstarz <span className="gold">Training DNA</span> Method<sup className="tm">™</sup></h2>
+          <p className="lead">Alle teams van DSK Fitstarz trainen volgens de methodieken van de Fitstarz Training DNA Method™: een vast programma, wedstrijdanalyse en een volgsysteem waarin elke speler zijn eigen groei ziet.</p>
           <div className="grid grid-4" style={{ marginTop: 36 }}>
             {method.map((m) => (
               <div key={m.n} className="card">

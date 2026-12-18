@@ -74,6 +74,16 @@ export const trainingTimes = [
   { day: "Donderdag", team: "DSK 2", time: "20.00 – 22.00" },
 ];
 
+// Kernwaarden uit het "Statuut normen en waarden" van HVV DSK (zie /bestanden).
+export const kernwaarden = [
+  { title: "Respect", text: "Voor iedereen: medespelers, tegenstanders, trainers, scheidsrechters en bezoekers." },
+  { title: "Geweldloosheid", text: "Verbaal en fysiek geweld tolereren we niet, op en buiten het veld." },
+  { title: "Aanspreekbaar", text: "We spreken elkaar aan op wat wel en niet kan, en we laten ons zelf ook aanspreken." },
+  { title: "Sportiviteit", text: "Sportief gedrag en een ambassadeursgeest: we laten zien waar DSK voor staat." },
+  { title: "Verantwoordelijkheid", text: "Voor je team en de club: zuinig op spullen, kleedkamers netjes, en meehelpen waar het kan." },
+  { title: "Voorbeeldfunctie", text: "Loyaal aan de club, met trainers en kader als voorbeeld voor de jeugd." },
+];
+
 export const method = [
   { n: "01", title: "Techniek & spelinzicht", text: "Balbeheersing, positiespel en beslissingen nemen onder druk, per leeftijdsgroep opgebouwd." },
   { n: "02", title: "Fysiek & snelheid", text: "Sprint-, kracht- en stabiliteitstraining van Fitstarz, veilig afgestemd op groeiende spelers." },

@@ -8,7 +8,7 @@ export default function Page() {
   const used = days.filter((d) => trainingTimes.some((t) => t.day === d));
   return (
     <>
-      <PageHero eyebrow="Weekschema" title="Trainings" gold="tijden" lead="Elke training volgt het Fitstarz-programma: techniek, snelheid en fysieke weerbaarheid in één sessie. Wees 15 minuten voor aanvang aanwezig." />
+      <PageHero eyebrow="Weekschema" title="Trainings" gold="tijden" lead="Elke training volgt de Fitstarz Training DNA Method™: techniek, snelheid en fysieke weerbaarheid in één sessie. Wees 15 minuten voor aanvang aanwezig." />
       <section className="section">
         <div className="container grid grid-4">
           {used.map((d) => (

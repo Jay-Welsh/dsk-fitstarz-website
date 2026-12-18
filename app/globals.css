@@ -292,3 +292,11 @@ a.m-team:hover { text-decoration: underline; }
 .small { font-size: 13px; }
 .match-list.uitslagen .match { grid-template-columns: 1fr auto; }
 @media (max-width: 720px) { .match-list.uitslagen .match { grid-template-columns: 1fr; } .match-list.uitslagen .m-meta { grid-column: 1; } }
+
+/* Kernwaarden */
+.values { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.value { padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); margin: 0 -1px -1px 0; }
+.value h3 { margin: 8px 0 8px; font-size: clamp(22px, 2.1vw, 28px); overflow-wrap: anywhere; hyphens: auto; }
+.value p { margin: 0; }
+.value-num { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 20px; letter-spacing: .1em; }
+.tm { font-size: .4em; vertical-align: super; margin-left: 2px; font-style: normal; }
