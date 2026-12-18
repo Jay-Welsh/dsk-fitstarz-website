@@ -3,10 +3,15 @@ import Image from "next/image";
 import { club, method, teams, liveData } from "@/lib/club";
 import { CtaBand } from "@/components/ui";
 import { SponsorGrid } from "@/components/Sponsors";
+import { MatchList, NextMatch } from "@/components/Matches";
+import { getProgramma, getUitslagen } from "@/lib/sportlink";
+
+export const revalidate = 900;
 
 const tickerText = Array(8).fill(`DSK FITSTARZ ✦ ${club.tagline.toUpperCase()} ✦ `).join("");
 
-export default function Home() {
+export default async function Home() {
+  const [programma, uitslagen] = await Promise.all([getProgramma({ dagen: 14 }), getUitslagen({ dagen: 14 })]);
   const senioren = teams.filter((t) => t.category === "Senioren");
   return (
     <>
@@ -61,9 +66,19 @@ export default function Home() {
               </ul>
             </div>
           </div>
-          <p className="muted" style={{ marginTop: 20, fontSize: 14 }}>
-            Uitslagen en programma volgen de KNVB. Tot de koppeling live is: <a href={liveData.programma} target="_blank" rel="noopener noreferrer">programma op hvvdsk.nl</a>.
-          </p>
+          {programma && uitslagen ? (
+            <div className="grid grid-2" style={{ marginTop: 40, alignItems: "start" }}>
+              {programma[0] ? <NextMatch match={programma[0]} /> : <p className="card muted">Geen wedstrijden in de komende twee weken.</p>}
+              <div>
+                <h3>Laatste uitslagen</h3>
+                <MatchList matches={uitslagen.slice(0, 6)} kind="uitslagen" empty="Nog geen uitslagen." />
+              </div>
+            </div>
+          ) : (
+            <p className="muted" style={{ marginTop: 20, fontSize: 14 }}>
+              Uitslagen en programma volgen de KNVB. Tot de koppeling live is: <a href={liveData.programma} target="_blank" rel="noopener noreferrer">programma op hvvdsk.nl</a>.
+            </p>
+          )}
         </div>
       </section>
 

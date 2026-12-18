@@ -265,3 +265,30 @@ a.spotlight-inner:hover, a.spotlight-inner:focus-visible { border-color: var(--g
 .spotlight-wrap { padding-bottom: 72px; }
 .spotlight-wrap .spotlight { margin-top: 0; }
 .social-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--gold-light) !important; font-weight: 600; }
+
+/* Wedstrijden */
+.match-days { display: grid; gap: 28px; }
+.match-date { font-size: 20px; color: var(--gold-light); margin-bottom: 10px; text-transform: none; }
+.match-date::first-letter { text-transform: uppercase; }
+.match-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.match { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.match:last-child { border-bottom: 0; }
+.m-time { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+.m-teams { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 600; }
+.m-team { color: var(--text); text-decoration: none; }
+.m-team.own { color: var(--gold-light); }
+a.m-team:hover { text-decoration: underline; }
+.m-vs { color: var(--muted); }
+.m-score { min-width: 56px; text-align: center; padding: 2px 10px; border-radius: 8px; background: var(--gold-grad); color: #111; font-weight: 800; font-variant-numeric: tabular-nums; }
+.m-meta { color: var(--muted); font-size: 14px; text-align: right; }
+.pill-warn { border-color: #c4553f; color: #f19a86; }
+@media (max-width: 720px) {
+  .match { grid-template-columns: 52px 1fr; }
+  .m-meta { grid-column: 2; text-align: left; }
+}
+.stand tr.own td { background: rgba(212,169,55,.12); color: var(--gold-light); font-weight: 600; }
+.stand td:not(:nth-child(2)), .stand th:not(:nth-child(2)) { text-align: center; }
+.next-match .nm-teams { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 32px; text-transform: uppercase; line-height: 1.05; }
+.small { font-size: 13px; }
+.match-list.uitslagen .match { grid-template-columns: 1fr auto; }
+@media (max-width: 720px) { .match-list.uitslagen .match { grid-template-columns: 1fr; } .match-list.uitslagen .m-meta { grid-column: 1; } }

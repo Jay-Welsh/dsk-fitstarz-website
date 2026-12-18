@@ -36,7 +36,8 @@ export const contacts = [
 ];
 
 // hv = paginanummers op hvvdsk.nl voor [competitie, beker, uitslagen & programma] (tot de KNVB-koppeling er is)
-export type Team = { slug: string; name: string; category: "Senioren" | "Jeugd"; trainer?: string; hv: [number, number, number] };
+// sportlinkTeamcode: optioneel; alleen nodig als de teamnaam in Sportlink afwijkt van `name`.
+export type Team = { slug: string; name: string; category: "Senioren" | "Jeugd"; trainer?: string; hv: [number, number, number]; sportlinkTeamcode?: string };
 
 export const teamLinks = (t: Team) => [
   { label: "Competitie", href: `https://www.hvvdsk.nl/${t.hv[0]}/competitie/` },

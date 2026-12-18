@@ -61,8 +61,17 @@ GitHub → tabblad **Actions** → *Importeren van hvvdsk.nl (foto's + sponsorlo
 De actie haalt alle foto's en sponsorlogo's op (`public/img/galerij/`, `public/img/sponsors/`) en commit dat. Vercel deployt daarna vanzelf.
 Lokaal kan het ook: `npm run import:sponsors` en `npm run import:gallery`. Opnieuw draaien haalt alleen nieuwe foto's op.
 
+## KNVB-gegevens (programma, uitslagen, afgelastingen, standen)
+Komen uit **Sportlink Club.Dataservice**, dezelfde bron als voetbal.nl.
+1. Ledenadministratie: in Sportlink Club → Gebruikersbeheer → tabblad *Clubsite* staat de **client ID** (alleen als de module Club.Dataservice actief is).
+2. Zet die in Vercel als `SPORTLINK_CLIENT_ID` en redeploy.
+3. Programma, Uitslagen, Afgelastingen, de homepage en elke teampagina (programma, uitslagen, stand) vullen zich dan automatisch; elke 15 minuten ververst.
+
+Teams worden op naam gekoppeld (bijv. "DSK JO12-1"). Wijkt een naam af in Sportlink, zet dan `sportlinkTeamcode` bij dat team in `lib/club.ts`.
+Zonder client ID tonen de pagina's de links naar hvvdsk.nl. Lokaal testen met voorbeelddata: `SPORTLINK_MOCK=1 npm run dev`.
+
 ## Nog te doen
-- KNVB-koppeling voor programma, uitslagen, afgelastingen en standen (nu linken die pagina's door naar hvvdsk.nl)
+- Sportlink client ID opvragen en in Vercel zetten (zie hierboven)
 - Sponsoren zonder werkende website (`href: null` in `lib/club.ts`): Frame Elektrotechniek, Kennemerland, Basis Bedrijfskleding, De Nieuwe Meerpaal, Bonne Louise. Juiste link opvragen bij de sponsor.
 - Trainingstijden: teamnamen O9/O12/O13 komen van hvvdsk.nl; afstemmen op de JO-namen
 - Privacyverklaring
